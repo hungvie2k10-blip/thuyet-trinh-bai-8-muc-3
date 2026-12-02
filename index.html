@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Bài 8 (Mục 3): Nguyên nhân thắng lợi & Ý nghĩa lịch sử (1954 – 1975) — Nhóm 7</title>
 <meta name="description" content="Bài thuyết trình Lịch Sử 12 — Bài 8 (Mục 3): Nguyên nhân thắng lợi và Ý nghĩa lịch sử của cuộc kháng chiến chống Mỹ, cứu nước (1954 – 1975). Nhóm 7 trình bày: 19 trang tương tác, trắc nghiệm khởi động, tư liệu video Đại thắng mùa Xuân 30/4/1975.">
 <meta name="theme-color" content="#110806">
@@ -3382,23 +3382,28 @@ body.presenting #step-hint { opacity: 0 !important; }
 }
 
 /* Phone layout: switch the cinematic 16:9 canvas to a readable, scrollable page. */
-@media (max-width: 600px), (max-height: 600px) and (orientation: portrait) {
-  :root { --u: clamp(9px, 2.55vw, 12px); --trans-dur: 0.42s; }
+@media (max-width: 760px), (max-width: 900px) and (max-height: 600px) {
+  :root { --u: clamp(9px, 2.55vw, 12px); --trans-dur: 0.42s; --phone-h: 100vh; }
+  @supports (height: 100dvh) { :root { --phone-h: 100dvh; } }
   html, body { width: 100%; height: 100%; min-height: 100%; overflow: hidden; font-size: 15px; }
   #viewport { position: fixed; inset: 0; display: block; overflow: hidden; }
   #stage {
-    width: 100vw; height: 100dvh; min-height: 100%; aspect-ratio: auto;
+    width: 100vw; height: var(--phone-h); min-height: 0; aspect-ratio: auto;
     overflow: hidden; box-shadow: none;
   }
+  /* Let the active slide grow with its content so the slide itself can scroll. */
+  .sc-camera { position: relative; height: auto; min-height: var(--phone-h); }
+  .sc-inner { height: auto; min-height: var(--phone-h); }
+  .sc-inner.flush { width: 100%; height: auto; min-height: var(--phone-h); }
   .stage-frame { inset: 6px; }
   .stage-frame::before { inset: 4px; }
   .corner-svg { width: 24px; height: 24px; }
-  .sc { overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .sc { overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
   .sc-inner:not(.flush) {
-    width: 100%; height: auto; min-height: 100%; padding: 24px 20px 86px;
+    width: 100%; height: auto; min-height: 100%; padding: 24px 20px calc(86px + env(safe-area-inset-bottom));
     gap: 14px;
   }
-  body.presenting .sc-inner:not(.flush) { padding-bottom: 86px; }
+  body.presenting .sc-inner:not(.flush) { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
   .s-head { margin-bottom: 4px; }
   .s-head-top { align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
   .breadcrumb-strip { font-size: 11px; max-width: 100%; flex-wrap: wrap; }
@@ -3406,22 +3411,34 @@ body.presenting #step-hint { opacity: 0 !important; }
   .script-kicker { font-size: 16px; }
   .headline { font-size: clamp(25px, 7vw, 34px); line-height: 1.18; }
   .body-copy { font-size: 15px; line-height: 1.65; }
-  .lay-cover, .lay-bronze-intro, .lay-group { min-height: calc(100dvh - 12px); height: auto; padding: 68px 22px 100px; }
-  .cover-top, .cover-foot { left: 24px; right: 24px; font-size: 10px; letter-spacing: .12em; gap: 10px; }
-  .cover-top { top: 28px; }
-  .cover-foot { bottom: 78px; }
-  body.presenting .cover-foot { bottom: 78px; }
+  .lay-cover, .lay-bronze-intro, .lay-group { min-height: var(--phone-h); height: auto; padding: clamp(44px, 9vh, 68px) max(22px, env(safe-area-inset-right)) calc(clamp(76px, 12vh, 100px) + env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left)); }
+  .cover-top, .cover-foot { left: max(24px, env(safe-area-inset-left)); right: max(24px, env(safe-area-inset-right)); font-size: 10px; letter-spacing: .12em; gap: 10px; }
+  .cover-top { top: max(28px, env(safe-area-inset-top)); }
+  .cover-foot { bottom: calc(78px + env(safe-area-inset-bottom)); }
+  body.presenting .cover-foot { bottom: calc(78px + env(safe-area-inset-bottom)); }
   .cover-title { font-size: clamp(34px, 10vw, 48px); }
   .cover-sub { font-size: 15px; }
   .cover-chapters { width: 100%; flex-direction: column; gap: 10px; margin-top: 22px; }
+
+  /* Opening slide: fluid sizing based on both viewport width and height. */
+  .lay-bronze-intro { grid-template-columns: minmax(0, 1fr); min-width: 0; container-type: inline-size; }
+  .bronze-center { box-sizing: border-box; width: min(100%, 560px); min-width: 0; max-width: min(100%, 560px); justify-self: stretch; padding: clamp(10px, 3vh, 22px) clamp(12px, 4vw, 28px); }
+  .bronze-eyebrow { width: 100%; max-width: 100%; min-width: 0; flex-wrap: wrap; justify-content: center; overflow-wrap: anywhere; font-size: clamp(11px, min(4vw, 4vh), 16px); letter-spacing: clamp(.08em, .8vw, .2em); margin-bottom: clamp(6px, 1.5vh, 12px); }
+  .bronze-eyebrow .ico { flex: none; width: 1em; height: 1em; }
+  .bronze-title-hero { box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; white-space: nowrap; font-size: clamp(30px, 14vw, 62px); font-size: clamp(30px, min(14cqw, 11svh), 62px); line-height: 1.08; letter-spacing: clamp(.01em, .5vw, .04em); }
+  .bronze-orn { width: min(72vw, 340px); height: clamp(14px, 3.5vh, 26px); margin: clamp(6px, 1.8vh, 12px) 0; }
+  .bronze-subtitle { width: 100%; max-width: 100%; min-width: 0; overflow-wrap: anywhere; font-size: clamp(13px, min(3.8vw, 3.8vh), 16px); line-height: 1.45; }
+  .bronze-start-btn { width: fit-content; max-width: 100%; min-width: 0; justify-content: center; margin-top: clamp(12px, 2.8vh, 22px); padding: 10px clamp(16px, 5vw, 26px); font-size: clamp(12px, min(3.5vw, 3.5vh), 15px); letter-spacing: .06em; text-align: center; white-space: normal; }
+  .bronze-drum-stage { width: min(90vw, 90vh); height: min(90vw, 90vh); margin: 0; transform: translate3d(-50%, -50%, 0); }
   .chapter { width: 100%; padding: 12px; gap: 12px; }
   .chapter b { width: 36px; height: 36px; font-size: 16px; }
   .chapter strong { font-size: 15px; }
   .chapter small { font-size: 11px; white-space: normal; }
-  .cover-center, .group-content, .bronze-center { max-width: 100%; }
-  .bronze-title-hero { font-size: clamp(40px, 14vw, 62px); letter-spacing: .04em; }
-  .bronze-subtitle { font-size: 15px; }
-  .bronze-drum-stage { width: 90vw; height: 90vw; margin: -45vw 0 0 -45vw; }
+  .cover-center, .group-content { max-width: 100%; }
+  .bronze-center { max-width: min(100%, 560px); }
+  .bronze-title-hero { font-size: clamp(30px, 14cqw, 62px); letter-spacing: clamp(.01em, .5vw, .04em); }
+  .bronze-subtitle { font-size: clamp(13px, min(3.8vw, 3.8vh), 16px); }
+  .bronze-drum-stage { width: min(90vw, 90vh); height: min(90vw, 90vh); margin: 0; transform: translate3d(-50%, -50%, 0); }
   .group-title { font-size: clamp(30px, 8vw, 40px); }
   .group-members { grid-template-columns: 1fr; gap: 9px; }
   .group-member { padding: 12px; font-size: 15px; }
@@ -3453,8 +3470,9 @@ body.presenting #step-hint { opacity: 0 !important; }
   .tag-pill { font-size: 12px; padding: 5px 10px; }
   .ph .cap { font-size: 12px; padding: 28px 12px 10px; }
   .zoom-hint { opacity: 1; font-size: 11px; }
-  #hud-bar { left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); gap: 5px; }
+  #hud-bar { left: max(10px, env(safe-area-inset-left)); right: max(10px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); gap: 5px; }
   .hud-pill { padding: 7px 9px; font-size: 12px; }
+  #btn-present span { display: none; }
   #hud-counter { font-size: 13px; }
   #hud-part, .hud-sep { display: none; }
   .hud-segs { max-width: 28vw; overflow: hidden; }
@@ -3467,9 +3485,11 @@ body.presenting #step-hint { opacity: 0 !important; }
   #btn-overview span, #btn-quiz span { display: none; }
   #btn-overview .ico, #btn-quiz .ico { width: 18px; height: 18px; }
   #present-exit-bar { bottom: max(12px, env(safe-area-inset-bottom)); font-size: 12px; padding: 9px 12px; }
-  #step-hint { bottom: 68px; font-size: 11px; }
-  #deep-dive-overlay, #photo-lightbox, #quiz-modal, #overview-modal { padding: 12px; overflow-y: auto; }
-  .dd-modal { max-height: calc(100dvh - 24px); overflow-y: auto; }
+  #step-hint { bottom: 68px; font-size: 11px; max-width: calc(100vw - 24px); text-align: center; }
+  #deep-dive-overlay, #photo-lightbox, #quiz-modal, #overview-modal { padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); overflow-y: auto; }
+  .dd-modal { width: 100%; max-height: calc(100dvh - 24px); overflow-y: auto; }
+  .quiz-box { width: 100%; max-height: calc(100dvh - 24px); overflow-y: auto; }
+  #lb-img { max-width: 100%; max-height: 68dvh; }
   button, [role="button"] { touch-action: manipulation; }
 
   /* Keep every slide's content in normal document flow to prevent clipping/overlap. */
@@ -3486,6 +3506,53 @@ body.presenting #step-hint { opacity: 0 !important; }
   .lay-overview, .lay-leader, .lay-cinema, .lay-finale { gap: 18px; }
   .lay-pillars, .lay-steps, .lay-impact, .lay-lessons,
   .sec-branches, .ov-sections-wrap { gap: 12px; }
+
+  /* Objective-cause cards: give text the full card width instead of squeezing it
+     beside a fixed-size photo on narrow screens. */
+  .s-body.lay-list {
+    display: grid; grid-template-columns: minmax(0, 1fr); align-content: start;
+    gap: 12px; flex: none;
+  }
+  .cause {
+    display: grid; grid-template-columns: 40px 64px minmax(0, 1fr);
+    grid-template-areas: "num photo cta" "text text text";
+    align-items: center; gap: 10px; padding: 12px; min-height: 0;
+  }
+  .cause-num { grid-area: num; }
+  .cause-num b { font-size: 28px; }
+  .cause-num span { font-size: 9px; letter-spacing: .06em; }
+  .cause-photo { grid-area: photo; width: 64px; height: 54px; }
+  .cause-text { grid-area: text; min-width: 0; }
+  .cause-text h3 { font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }
+  .cause-text p { font-size: 13px; line-height: 1.55; }
+  .cause-cta { grid-area: cta; justify-self: end; font-size: 11px; padding: 7px 9px; }
+
+  /* Stack the two comparison columns and let their content define the height. */
+  .lay-compare {
+    display: flex; flex-direction: column; gap: 12px; min-height: 0;
+  }
+  .compare-col {
+    overflow: visible; min-height: 0; padding: 14px; border-radius: 14px;
+  }
+  .compare-head { flex-wrap: wrap; align-items: flex-start; gap: 8px; }
+  .compare-head-left { flex: 1 1 100%; }
+  .compare-title { font-size: 17px; overflow-wrap: anywhere; }
+  .compare-subtitle { font-size: 12px; line-height: 1.4; }
+  .compare-role-tag { white-space: normal; max-width: 100%; font-size: 10px; }
+  .compare-items {
+    display: grid; grid-template-rows: none; gap: 9px; flex: none; min-height: 0;
+  }
+  .compare-card-item {
+    grid-template-columns: 34px minmax(0, 1fr); align-items: start;
+    gap: 10px; padding: 10px; min-height: 0;
+  }
+  .cmp-num { width: 32px; height: 32px; font-size: 13px; }
+  .compare-card-item strong { flex-wrap: wrap; font-size: 14px; line-height: 1.35; }
+  .compare-card-item p { font-size: 12px; line-height: 1.5; }
+  .compare-bridge { display: none; }
+  .compare-summary-bar { flex-wrap: wrap; align-items: flex-start; gap: 8px; padding: 12px; font-size: 13px; }
+  .compare-summary-badge { font-size: 11px; }
+
   .lay-section { display: flex; height: auto; min-height: 0; align-items: center; }
   .sec-branch-card, .pillar, .step-card, .impact-card, .lesson-card,
   .ov-section-card, .leader-card, .cinema-card, .finale-card { min-width: 0; }
@@ -3515,7 +3582,19 @@ body.presenting #step-hint { opacity: 0 !important; }
   .cover-top { flex-direction: column; }
   .cover-title { font-size: 32px; }
   .headline { font-size: 25px; }
+  .bronze-eyebrow { padding: 6px 10px; }
+  .bronze-title-hero { font-size: clamp(30px, 13vw, 48px); font-size: clamp(30px, 13cqw, 48px); }
+  .bronze-start-btn { gap: 8px; }
   .hud-segs { display: none; }
+}
+
+@media (max-height: 500px) and (max-width: 900px) {
+  .lay-cover, .lay-bronze-intro, .lay-group { padding-top: max(34px, env(safe-area-inset-top)); padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+  .bronze-center { padding: 6px 12px; }
+  .bronze-eyebrow { margin-bottom: 4px; }
+  .bronze-orn { margin: 4px 0; height: 14px; }
+  .bronze-start-btn { margin-top: 8px; }
+  .bronze-drum-stage { width: min(78vw, 78vh); height: min(78vw, 78vh); }
 }
 </style>
 </head>
@@ -5255,7 +5334,7 @@ class PresentationEngine {
     const newEl = this.slideEls[target];
 
     // Start every newly selected slide at its top on mobile; preserve desktop behavior.
-    if (window.matchMedia('(max-width: 600px), (max-height: 600px) and (orientation: portrait)').matches) {
+    if (window.matchMedia('(max-width: 760px), (max-width: 900px) and (max-height: 600px)').matches) {
       newEl.scrollTop = 0;
     }
 
