@@ -3380,6 +3380,137 @@ body.presenting #step-hint { opacity: 0 !important; }
   }
   .ov-sections-wrap { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Phone layout: switch the cinematic 16:9 canvas to a readable, scrollable page. */
+@media (max-width: 600px), (max-height: 600px) and (orientation: portrait) {
+  :root { --u: clamp(9px, 2.55vw, 12px); --trans-dur: 0.42s; }
+  html, body { width: 100%; height: 100%; min-height: 100%; overflow: hidden; font-size: 15px; }
+  #viewport { position: fixed; inset: 0; display: block; overflow: hidden; }
+  #stage {
+    width: 100vw; height: 100dvh; min-height: 100%; aspect-ratio: auto;
+    overflow: hidden; box-shadow: none;
+  }
+  .stage-frame { inset: 6px; }
+  .stage-frame::before { inset: 4px; }
+  .corner-svg { width: 24px; height: 24px; }
+  .sc { overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .sc-inner:not(.flush) {
+    width: 100%; height: auto; min-height: 100%; padding: 24px 20px 86px;
+    gap: 14px;
+  }
+  body.presenting .sc-inner:not(.flush) { padding-bottom: 86px; }
+  .s-head { margin-bottom: 4px; }
+  .s-head-top { align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .breadcrumb-strip { font-size: 11px; max-width: 100%; flex-wrap: wrap; }
+  .lesson-nav-pills { display: none; }
+  .script-kicker { font-size: 16px; }
+  .headline { font-size: clamp(25px, 7vw, 34px); line-height: 1.18; }
+  .body-copy { font-size: 15px; line-height: 1.65; }
+  .lay-cover, .lay-bronze-intro, .lay-group { min-height: calc(100dvh - 12px); height: auto; padding: 68px 22px 100px; }
+  .cover-top, .cover-foot { left: 24px; right: 24px; font-size: 10px; letter-spacing: .12em; gap: 10px; }
+  .cover-top { top: 28px; }
+  .cover-foot { bottom: 78px; }
+  body.presenting .cover-foot { bottom: 78px; }
+  .cover-title { font-size: clamp(34px, 10vw, 48px); }
+  .cover-sub { font-size: 15px; }
+  .cover-chapters { width: 100%; flex-direction: column; gap: 10px; margin-top: 22px; }
+  .chapter { width: 100%; padding: 12px; gap: 12px; }
+  .chapter b { width: 36px; height: 36px; font-size: 16px; }
+  .chapter strong { font-size: 15px; }
+  .chapter small { font-size: 11px; white-space: normal; }
+  .cover-center, .group-content, .bronze-center { max-width: 100%; }
+  .bronze-title-hero { font-size: clamp(40px, 14vw, 62px); letter-spacing: .04em; }
+  .bronze-subtitle { font-size: 15px; }
+  .bronze-drum-stage { width: 90vw; height: 90vw; margin: -45vw 0 0 -45vw; }
+  .group-title { font-size: clamp(30px, 8vw, 40px); }
+  .group-members { grid-template-columns: 1fr; gap: 9px; }
+  .group-member { padding: 12px; font-size: 15px; }
+  .lay-overview, .lay-leader, .lay-cinema, .lay-finale, .lay-warmup,
+  .lay-pillars, .lay-steps, .lay-impact, .lay-lessons, .sec-branches,
+  .ov-sections-wrap { grid-template-columns: 1fr; gap: 14px; }
+  .lay-overview { height: auto; align-items: stretch; }
+  .ov-photo { height: min(68vw, 300px); }
+  .ov-photo .stamp-badge { left: auto; right: 8px; top: -18px; }
+  .toc { gap: 9px; }
+  .toc-row { padding: 12px; gap: 10px; }
+  .toc-num { width: 34px; height: 34px; font-size: 15px; }
+  .toc-text strong { font-size: 15px; }
+  .toc-text small { white-space: normal; font-size: 12px; }
+  .lay-warmup { display: flex; flex-direction: column; overflow: visible; }
+  .warmup-main, .warmup-aside { gap: 12px; }
+  .warmup-header { align-items: flex-start; flex-direction: column; }
+  .warmup-title { font-size: 23px; }
+  .warmup-options { grid-template-columns: 1fr; }
+  .warmup-opt { min-height: 52px; padding: 12px; }
+  .warmup-opt-text, .warmup-question { font-size: 14px; }
+  .warmup-photo-card { min-height: 220px; flex: none; }
+  .warmup-insight-body { font-size: 13px; }
+  .sec-title { font-size: clamp(30px, 8vw, 42px); max-width: 100%; }
+  .sec-desc { font-size: 16px; max-width: 100%; }
+  .lay-section { min-height: calc(100dvh - 100px); height: auto; padding: 24px 12px; }
+  .sec-watermark { font-size: 48vw; }
+  .card { border-radius: 12px; }
+  .tag-pill { font-size: 12px; padding: 5px 10px; }
+  .ph .cap { font-size: 12px; padding: 28px 12px 10px; }
+  .zoom-hint { opacity: 1; font-size: 11px; }
+  #hud-bar { left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); gap: 5px; }
+  .hud-pill { padding: 7px 9px; font-size: 12px; }
+  #hud-counter { font-size: 13px; }
+  #hud-part, .hud-sep { display: none; }
+  .hud-segs { max-width: 28vw; overflow: hidden; }
+  .hud-btn { min-height: 38px; padding: 7px 9px; }
+  .hud-btn .btn-label { display: none; }
+  #present-exit-bar { bottom: max(12px, env(safe-area-inset-bottom)); font-size: 12px; padding: 9px 12px; }
+  #step-hint { bottom: 68px; font-size: 11px; }
+  #deep-dive-overlay, #photo-lightbox, #quiz-modal, #overview-modal { padding: 12px; overflow-y: auto; }
+  .dd-modal { max-height: calc(100dvh - 24px); overflow-y: auto; }
+  button, [role="button"] { touch-action: manipulation; }
+
+  /* Keep every slide's content in normal document flow to prevent clipping/overlap. */
+  .sc-inner:not(.flush) { display: block; }
+  .s-head, .s-body { width: 100%; height: auto; min-height: 0; }
+  .s-body { display: block; }
+  .s-titleblock { margin-bottom: 14px; }
+  .lay-overview, .lay-leader, .lay-cinema, .lay-finale,
+  .lay-pillars, .lay-steps, .lay-impact, .lay-lessons,
+  .sec-branches, .ov-sections-wrap {
+    display: grid; width: 100%; height: auto; min-height: 0;
+    grid-template-columns: minmax(0, 1fr); align-items: stretch;
+  }
+  .lay-overview, .lay-leader, .lay-cinema, .lay-finale { gap: 18px; }
+  .lay-pillars, .lay-steps, .lay-impact, .lay-lessons,
+  .sec-branches, .ov-sections-wrap { gap: 12px; }
+  .lay-section { display: flex; height: auto; min-height: 0; align-items: center; }
+  .sec-branch-card, .pillar, .step-card, .impact-card, .lesson-card,
+  .ov-section-card, .leader-card, .cinema-card, .finale-card { min-width: 0; }
+  .scroll-document, .scroll-body { flex: none; min-height: 0; }
+  .scroll-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 22px 18px; }
+  .scroll-photo { height: 56vw; max-height: 260px; }
+  .scroll-text { padding-left: 20px; }
+  .quote-text { font-size: 16px; }
+  .triad-row { flex-wrap: wrap; justify-content: center; }
+  .triad-item { white-space: normal; text-align: center; }
+  .triad-link { flex-basis: 14px; }
+  .fin-left, .ov-text, .ld-text { min-width: 0; }
+  .fin-body, .ov-text .body-copy, .ld-text .body-copy { max-width: none; }
+  .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mo-cap { opacity: 1; transform: none; white-space: normal; }
+  .warmup-actions, .warmup-act-left { flex-wrap: wrap; }
+  .warmup-act-btn { min-height: 42px; }
+  .sec-branch-title, .sec-branch-list, .card p, .card h3,
+  .step-card, .lesson-card-body, .pillar-body { overflow-wrap: anywhere; }
+  .stamp-badge { width: 74px; height: 74px; font-size: 11px; }
+  .sc[data-theme] { overflow-x: hidden; }
+}
+
+@media (max-width: 380px) {
+  .sc-inner:not(.flush) { padding-left: 15px; padding-right: 15px; }
+  .lay-cover, .lay-bronze-intro, .lay-group { padding-left: 16px; padding-right: 16px; }
+  .cover-top { flex-direction: column; }
+  .cover-title { font-size: 32px; }
+  .headline { font-size: 25px; }
+  .hud-segs { display: none; }
+}
 </style>
 </head>
 <body data-theme="opener" data-th="opener">
@@ -5117,6 +5248,11 @@ class PresentationEngine {
 
     const newEl = this.slideEls[target];
 
+    // Start every newly selected slide at its top on mobile; preserve desktop behavior.
+    if (window.matchMedia('(max-width: 600px), (max-height: 600px) and (orientation: portrait)').matches) {
+      newEl.scrollTop = 0;
+    }
+
     if (instant) {
       this.slideEls.forEach((el, k) => {
         el.classList.remove('on', 'out', 'entering', 'pre', 'gone');
@@ -5669,6 +5805,23 @@ class PresentationEngine {
       if (document.activeElement && document.activeElement.tagName === 'BODY') {
         window.focus();
       }
+    }, { passive: true });
+
+    // Touch swipe navigation for phones (vertical gestures remain available for scrolling).
+    let touchStartX = 0;
+    let touchStartY = 0;
+    this.stage.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    this.stage.addEventListener('touchend', e => {
+      if (!e.changedTouches.length || document.querySelector('#deep-dive-overlay.open, #photo-lightbox.open, #overview-modal.open, #quiz-modal.open')) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
+      if (e.target.closest('button, a, input, textarea, video, #hud-bar')) return;
+      this.goTo(this.cur + (dx < 0 ? 1 : -1));
     }, { passive: true });
 
     // Keyboard shortcuts

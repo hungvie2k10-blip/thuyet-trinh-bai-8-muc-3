@@ -65,6 +65,8 @@ Mở link ở trên bằng trình duyệt, bấm **F** để toàn màn hình r�
 
 Bấm vào ảnh để phóng to xem tư liệu; trang 14 phát video tư liệu 30/4/1975 ngay trong bài.
 
+Trên điện thoại, giao diện tự chuyển sang dạng dọc dễ đọc: vuốt ngang để chuyển trang, vuốt dọc để cuộn nội dung trong trang.
+
 ## Chạy trên máy (không cần GitHub)
 
 Tải cả thư mục về, giữ `index.html` và `video.mp4` **cùng một thư mục**, rồi mở `index.html` bằng trình duyệt. Cần có mạng để tải phông chữ Google Fonts và ảnh tư liệu Wikimedia Commons; video phát từ file `video.mp4` đi kèm.
