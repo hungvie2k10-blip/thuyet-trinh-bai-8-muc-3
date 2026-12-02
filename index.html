@@ -3460,6 +3460,12 @@ body.presenting #step-hint { opacity: 0 !important; }
   .hud-segs { max-width: 28vw; overflow: hidden; }
   .hud-btn { min-height: 38px; padding: 7px 9px; }
   .hud-btn .btn-label { display: none; }
+  /* Keep the phone HUD on one row: hide effect/editor/fullscreen buttons and secondary labels. */
+  #hud-counter { white-space: nowrap; }
+  .hud-segs { display: none; }
+  #btn-stars, #btn-fireworks, #btn-trans, #btn-editor, #btn-fs { display: none; }
+  #btn-overview span, #btn-quiz span { display: none; }
+  #btn-overview .ico, #btn-quiz .ico { width: 18px; height: 18px; }
   #present-exit-bar { bottom: max(12px, env(safe-area-inset-bottom)); font-size: 12px; padding: 9px 12px; }
   #step-hint { bottom: 68px; font-size: 11px; }
   #deep-dive-overlay, #photo-lightbox, #quiz-modal, #overview-modal { padding: 12px; overflow-y: auto; }
