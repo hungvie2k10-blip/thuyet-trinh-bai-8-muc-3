@@ -6,6 +6,12 @@ Bài thuyết trình **Lịch Sử 12** dạng web tương tác: vì sao Việt 
 
 ![Ảnh cắt từ video tư liệu lịch sử trong bài](preview.jpg)
 
+## Chia sẻ cho lớp
+
+Quét mã QR để mở bài thuyết trình trên điện thoại:
+
+![Mã QR mở bài thuyết trình](qr.png)
+
 ## Nhóm thực hiện — Nhóm 7
 
 | STT | Thành viên |
@@ -69,6 +75,7 @@ Tải cả thư mục về, giữ `index.html` và `video.mp4` **cùng một th�
 index.html    Toàn bộ bài trình chiếu (HTML/CSS/JavaScript thuần, 1 file)
 video.mp4     Video tư liệu lịch sử phát ở trang 14 (1 phút 33 giây, 1080p)
 preview.jpg   Ảnh xem trước của video tư liệu
+qr.png        Mã QR mở trang web (quét bằng điện thoại)
 README.md     File này
 ```
 
