@@ -77,7 +77,7 @@ Tải cả thư mục về, giữ `index.html` và `video.mp4` **cùng một th�
 
 ```text
 index.html    Toàn bộ bài trình chiếu (HTML/CSS/JavaScript thuần, 1 file)
-video.mp4     Video tư liệu lịch sử phát ở trang 14 (1 phút 33 giây, 1080p)
+video.mp4     Video tư liệu lịch sử phát ở trang 13 (1 phút 33 giây, 1080p)
 preview.jpg   Ảnh xem trước của video tư liệu
 qr.png        Mã QR mở trang web (quét bằng điện thoại)
 README.md     File này
