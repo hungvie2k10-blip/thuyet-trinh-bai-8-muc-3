@@ -21,27 +21,28 @@ Quét mã QR để mở bài thuyết trình trên điện thoại:
 | 03 | Nguyễn Ngọc Ái Vi |
 | 04 | Nguyễn Trộng Phú |
 
-## Nội dung — 19 trang trình chiếu
+## Nội dung — 18 trang trình chiếu
 
-1. **Mở đầu: Lịch Sử** — trang mở màn
-2. **Giới thiệu Nhóm 7** — thành viên thực hiện
-3. **Khởi động: Câu 01** — nhận diện sự kiện 30/4/1975
-4. **Khởi động: Câu 02** — Hiệp định Paris 27/1/1973
-5. **Trang bìa bài học** — Nguyên nhân thắng lợi & Ý nghĩa lịch sử
-6. **Cấu trúc nội dung** — ba trụ cột kiến thức của Mục 3
-7. **Dẫn nhập Phần I** — Nguyên nhân thắng lợi
-8. **Sự lãnh đạo của Đảng** — nhân tố hàng đầu
-9. **Ba trụ cột sức mạnh nội sinh** — sức mạnh toàn dân
-10. **Nguyên nhân khách quan** — sức mạnh thời đại
-11. **So sánh Chủ quan & Khách quan** — kết hợp sức mạnh dân tộc với sức mạnh thời đại
-12. **Dẫn nhập Phần II** — Ý nghĩa lịch sử
-13. **Khép lại 30 năm & 117 năm** — dòng thời gian
-14. **Tư liệu Đại thắng 30/4** — video Chiến dịch Hồ Chí Minh
-15. **Ba bước ngoặt của dân tộc** — kỷ nguyên độc lập, thống nhất
-16. **Ý nghĩa quốc tế to lớn** — tác động tới phong trào cách mạng thế giới
-17. **Đánh giá của Đảng ta** — Đại hội IV (1976)
-18. **Bài học kinh nghiệm** — bốn bài học quý báu
-19. **Tổng kết & Tư liệu** — khép lại Bài 8 · Mục 3
+Trên máy tính, bài mở đầu bằng intro điện ảnh (nhấn vào ngôi sao để khai màn, hoặc bấm **Bỏ qua**/**Esc**); trên điện thoại vào thẳng trang 1.
+
+1. **Giới thiệu Nhóm 7** — thành viên thực hiện
+2. **Khởi động: Câu 01** — nhận diện sự kiện 30/4/1975
+3. **Khởi động: Câu 02** — Hiệp định Paris 27/1/1973
+4. **Trang bìa bài học** — Nguyên nhân thắng lợi & Ý nghĩa lịch sử
+5. **Cấu trúc nội dung** — ba trụ cột kiến thức của Mục 3
+6. **Dẫn nhập Phần I** — Nguyên nhân thắng lợi
+7. **Sự lãnh đạo của Đảng** — nhân tố hàng đầu
+8. **Ba trụ cột sức mạnh nội sinh** — sức mạnh toàn dân
+9. **Nguyên nhân khách quan** — sức mạnh thời đại
+10. **So sánh Chủ quan & Khách quan** — kết hợp sức mạnh dân tộc với sức mạnh thời đại
+11. **Dẫn nhập Phần II** — Ý nghĩa lịch sử
+12. **Khép lại 30 năm & 117 năm** — dòng thời gian
+13. **Tư liệu Đại thắng 30/4** — video Chiến dịch Hồ Chí Minh
+14. **Ba bước ngoặt của dân tộc** — kỷ nguyên độc lập, thống nhất
+15. **Ý nghĩa quốc tế to lớn** — tác động tới phong trào cách mạng thế giới
+16. **Đánh giá của Đảng ta** — Đại hội IV (1976)
+17. **Bài học kinh nghiệm** — bốn bài học quý báu
+18. **Tổng kết & Tư liệu** — khép lại Bài 8 · Mục 3
 
 Ba phần chính: **I. Nguyên nhân thắng lợi** (chủ quan & khách quan) · **II. Ý nghĩa lịch sử** (dân tộc & thời đại) · **III. Bài học kinh nghiệm**.
 
@@ -54,16 +55,17 @@ Mở link ở trên bằng trình duyệt, bấm **F** để toàn màn hình r�
 | `→` / `Space` / `PageDown` | Trang tiếp theo |
 | `←` / `PageUp` | Trang trước |
 | `Home` / `End` | Về trang đầu / trang cuối |
-| `G` | Mở mục lục 19 trang, bấm để nhảy tới trang |
+| `G` | Mở mục lục 18 trang, bấm để nhảy tới trang |
 | `Q` | Trắc nghiệm củng cố kiến thức |
 | `P` | Chế độ trình chiếu (ẩn thanh công cụ) |
 | `F` | Toàn màn hình |
 | `T` | Đổi hiệu ứng chuyển trang |
 | `N` / `H` | Bật/tắt hiệu ứng sao lấp lánh / pháo hoa |
 | `S` | Chế độ biên tập: sửa nội dung, thay ảnh ngay trên trang rồi bấm "Lưu file HTML" |
+| `I` | Phát lại intro mở màn (chỉ trên máy tính) |
 | `Esc` | Đóng hộp thoại / thoát chế độ trình chiếu |
 
-Bấm vào ảnh để phóng to xem tư liệu; trang 14 phát video tư liệu 30/4/1975 ngay trong bài.
+Bấm vào ảnh để phóng to xem tư liệu; trang 13 phát video tư liệu 30/4/1975 ngay trong bài.
 
 Trên điện thoại, giao diện tự chuyển sang dạng dọc dễ đọc: vuốt ngang để chuyển trang, vuốt dọc để cuộn nội dung trong trang.
 
