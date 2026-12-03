@@ -1021,14 +1021,100 @@ body.presenting .lesson-nav-pills {
   flex: none;
 }
 .group-footer {
-  margin-top: calc(var(--u) * 1.6);
+  margin-top: calc(var(--u) * 1.35);
   font-family: var(--f-script);
   font-style: italic;
-  font-size: calc(var(--u) * 1.24);
+  font-size: calc(var(--u) * 1.2);
   color: var(--gold-soft);
   opacity: 0;
 }
 .sc.on .group-footer { animation: fadeIn 0.6s ease 0.48s forwards; }
+.group-bg-photo {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center 48%;
+  opacity: 0.24;
+  filter: sepia(0.34) contrast(1.14) saturate(1.08);
+  pointer-events: none;
+  z-index: 1;
+}
+.sc.on .group-bg-photo { animation: coverZoom 20s var(--e-soft) forwards; }
+.group-bg-scrim {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    radial-gradient(68% 60% at 50% 48%, rgba(184, 29, 29, 0.22) 0%, rgba(15, 7, 5, 0.88) 76%),
+    linear-gradient(180deg, rgba(14, 6, 5, 0.78) 0%, rgba(18, 8, 6, 0.4) 48%, rgba(12, 5, 4, 0.94) 100%);
+}
+.group-drum-halo {
+  position: absolute;
+  top: 48%; left: 50%;
+  width: calc(var(--u) * 56); height: calc(var(--u) * 56);
+  margin-left: calc(var(--u) * -28); margin-top: calc(var(--u) * -28);
+  color: var(--gold);
+  opacity: 0.11;
+  pointer-events: none;
+  z-index: 3;
+  animation: slowSpin 95s linear infinite;
+}
+.group-actions {
+  margin-top: calc(var(--u) * 1.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 0.95);
+  flex-wrap: wrap;
+  opacity: 0;
+}
+.sc.on .group-actions { animation: riseIn 0.62s var(--e) 0.52s forwards; }
+.group-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.6);
+  padding: calc(var(--u) * 0.68) calc(var(--u) * 1.65);
+  border-radius: 999px;
+  border: 1.5px solid var(--gold);
+  background: linear-gradient(135deg, #d4241f 0%, #8f1111 100%);
+  color: #fffaf0;
+  font-family: var(--f-disp);
+  font-size: calc(var(--u) * 1.08);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 18px rgba(244, 196, 78, 0.22);
+  transition: transform 0.28s var(--e), box-shadow 0.28s var(--e), background 0.25s ease;
+}
+.group-cta-btn:hover {
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6), 0 0 26px rgba(244, 196, 78, 0.4);
+}
+.group-cta-btn.ghost {
+  background: rgba(244, 196, 78, 0.11);
+  border-color: rgba(244, 196, 78, 0.55);
+  color: var(--gold-bright);
+}
+.group-cta-btn.ghost:hover {
+  background: rgba(244, 196, 78, 0.24);
+  border-color: var(--gold);
+}
+.sec-bg-photo {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center 42%;
+  opacity: 0.16;
+  filter: sepia(0.38) contrast(1.15);
+  pointer-events: none;
+  z-index: 1;
+}
+.sc.on .sec-bg-photo { animation: coverZoom 22s var(--e-soft) forwards; }
+.sec-bg-scrim {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(85% 75% at 50% 45%, rgba(44, 10, 8, 0.52) 0%, rgba(12, 5, 4, 0.92) 100%);
+}
 
 /* Interactive Warm-up Slide Layout */
 .lay-warmup {
@@ -2355,6 +2441,37 @@ body.presenting .cover-foot { bottom: calc(var(--u) * 4.2); }
   font-weight: 800;
   line-height: 1.22;
   color: #fff8eb;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+}
+.cinema-chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 0.5);
+  margin-top: calc(var(--u) * 0.15);
+}
+.cinema-chap-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.36);
+  padding: calc(var(--u) * 0.3) calc(var(--u) * 0.78);
+  border-radius: 999px;
+  border: 1px solid rgba(244, 196, 78, 0.38);
+  background: rgba(244, 196, 78, 0.09);
+  color: var(--gold-bright);
+  font-size: calc(var(--u) * 0.88);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s var(--e);
+}
+.cinema-chap-btn b {
+  font-family: var(--f-disp);
+  color: var(--gold);
+  letter-spacing: 0.04em;
+}
+.cinema-chap-btn:hover {
+  background: rgba(244, 196, 78, 0.24);
+  border-color: var(--gold);
+  transform: translate3d(0, -1px, 0);
 }
 .cinema-copy > p {
   font-size: calc(var(--u) * 1.2);
@@ -2614,6 +2731,20 @@ body.presenting .cover-foot { bottom: calc(var(--u) * 4.2); }
   flex: none;
 }
 .lesson-card-body { position: relative; z-index: 2; }
+.lesson-tag {
+  display: inline-block;
+  padding: calc(var(--u) * 0.18) calc(var(--u) * 0.72);
+  border-radius: 999px;
+  background: rgba(184, 29, 29, 0.09);
+  border: 1px solid rgba(184, 29, 29, 0.28);
+  color: var(--red);
+  font-family: var(--f-disp);
+  font-size: calc(var(--u) * 0.84);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: calc(var(--u) * 0.42);
+}
 .lesson-card-body h3 {
   font-family: var(--f-head);
   font-size: calc(var(--u) * 1.48);
@@ -2932,6 +3063,41 @@ body.presenting #step-hint { opacity: 0 !important; }
   line-height: 1.62;
   color: var(--cream-dim);
 }
+.dd-kicker {
+  display: inline-block;
+  padding: calc(var(--u) * 0.24) calc(var(--u) * 0.85);
+  border-radius: 999px;
+  background: rgba(244, 196, 78, 0.14);
+  border: 1px solid rgba(244, 196, 78, 0.48);
+  color: var(--gold-bright);
+  font-family: var(--f-disp);
+  font-size: calc(var(--u) * 0.9);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: calc(var(--u) * 0.65);
+}
+.dd-nav-row {
+  margin-top: calc(var(--u) * 1.3);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.7);
+}
+.dd-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.4);
+  padding: calc(var(--u) * 0.42) calc(var(--u) * 1.05);
+  border-radius: 999px;
+  border: 1px solid rgba(244, 196, 78, 0.44);
+  background: rgba(244, 196, 78, 0.1);
+  color: var(--gold-bright);
+  font-size: calc(var(--u) * 0.94);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.22s ease, border-color 0.22s ease;
+}
+.dd-nav-btn:hover { background: rgba(244, 196, 78, 0.24); border-color: var(--gold); }
 
 #photo-lightbox {
   display: flex;
@@ -3598,1105 +3764,1208 @@ body.presenting #step-hint { opacity: 0 !important; }
 }
 
 /* =====================================================================
-   8. PC-ONLY CINEMATIC OPENING INTRO (DESKTOP >= 901x601 ONLY)
+   8. CINEMATIC DOCUMENTARY VIDEO INTRO & CURTAIN UNVEIL
    ===================================================================== */
-#pc-intro,
 #btn-intro {
-  display: none;
+  display: inline-flex;
 }
 
-@media (min-width: 901px) and (min-height: 601px) {
-  #btn-intro {
-    display: inline-flex;
-  }
+body.intro-active #hud-bar,
+body.intro-active #step-hint,
+body.intro-active #present-exit-bar {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
 
-  body.intro-active #hud-bar,
-  body.intro-active #step-hint,
-  body.intro-active #present-exit-bar {
-    opacity: 0 !important;
-    pointer-events: none !important;
-  }
+/* Hold Slide 1 (Nhóm 7) animations until curtains part */
+body.intro-active .sc.on .group-tag,
+body.intro-active .sc.on .group-title,
+body.intro-active .sc.on .group-orn,
+body.intro-active .sc.on .group-members-label,
+body.intro-active .sc.on .group-members,
+body.intro-active .sc.on .group-footer,
+body.intro-active .sc.on .group-actions {
+  animation: none !important;
+  opacity: 0 !important;
+}
 
-  /* Hold Slide 1 (Nhóm 7) animations until curtains part */
-  body.intro-active .sc.on .group-tag,
-  body.intro-active .sc.on .group-title,
-  body.intro-active .sc.on .group-orn,
-  body.intro-active .sc.on .group-members-label,
-  body.intro-active .sc.on .group-members,
-  body.intro-active .sc.on .group-footer {
-    animation: none !important;
-    opacity: 0 !important;
-  }
+#pc-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 120;
+  overflow: hidden;
+  display: none;
+  user-select: none;
+  color: var(--cream);
+  background: #040202;
+  transform: translate3d(0, 0, 0);
+}
+#pc-intro.is-active {
+  display: block;
+}
+#pc-intro.is-leaving {
+  pointer-events: none;
+  background: transparent;
+}
 
-  #pc-intro {
-    position: absolute;
-    inset: 0;
-    z-index: 120;
-    overflow: hidden;
-    display: none;
-    user-select: none;
-    color: var(--cream);
-    transform: translate3d(0, 0, 0);
-  }
-  #pc-intro.is-active {
-    display: block;
-  }
-  #pc-intro.is-leaving {
-    pointer-events: none;
-  }
+/* ACT 0: Atmospheric Archival Star Gate */
+#intro-star-gate {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 48%, #140806 0%, #050202 48%, #000000 100%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.72s var(--e), visibility 0s linear 0.72s;
+}
+#pc-intro[data-act="0"] #intro-star-gate {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.45s ease, visibility 0s linear 0s;
+}
+#pc-intro.is-leaving #intro-star-gate {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.35s ease !important;
+}
+.gate-bg-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  opacity: 0.16;
+  filter: sepia(0.55) contrast(1.18) brightness(0.75);
+  pointer-events: none;
+  animation: gatePhotoBreath 16s ease-in-out infinite alternate;
+}
+.gate-bg-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 46%, rgba(26, 9, 6, 0.35) 0%, rgba(4, 2, 2, 0.92) 64%, #000 100%);
+}
+.gate-eyebrow {
+  position: relative;
+  z-index: 3;
+  margin-bottom: calc(var(--u) * 2.1);
+  padding: calc(var(--u) * 0.4) calc(var(--u) * 1.5);
+  border-radius: 999px;
+  border: 1px solid rgba(244, 196, 78, 0.44);
+  background: rgba(24, 10, 7, 0.72);
+  font-family: var(--f-disp);
+  font-size: calc(var(--u) * 0.96);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 232, 168, 0.88);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.6);
+}
 
-  /* ACT 0: Pure Black Star Gate (click star to launch intro) */
-  #intro-star-gate {
-    position: absolute;
-    inset: 0;
-    z-index: 35;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: radial-gradient(circle at 50% 48%, #100805 0%, #040202 38%, #000000 100%);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.72s var(--e), visibility 0s linear 0.72s;
-  }
-  #pc-intro[data-act="0"] #intro-star-gate {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transition: opacity 0.45s ease, visibility 0s linear 0s;
-  }
-  #pc-intro.is-leaving #intro-star-gate {
-    opacity: 0 !important;
-    pointer-events: none !important;
-    transition: opacity 0.35s ease !important;
-  }
-  #pc-intro[data-act="0"] .intro-bar,
-  #pc-intro[data-act="0"] .intro-drum-viewport,
-  #pc-intro[data-act="0"] .intro-stage-content {
-    opacity: 0;
-    pointer-events: none;
-  }
-  #pc-intro[data-act="0"] .intro-bar-top {
-    transform: translate3d(0, -100%, 0);
-  }
-  #pc-intro[data-act="0"] .intro-bar-bot {
-    transform: translate3d(0, 100%, 0);
-  }
+#pc-intro[data-act="0"] .intro-bar,
+#pc-intro[data-act="0"] .intro-film-stage,
+#pc-intro[data-act="0"] .intro-drum-viewport,
+#pc-intro[data-act="0"] .intro-lockup-bg,
+#pc-intro[data-act="0"] .intro-stage-content {
+  opacity: 0;
+  pointer-events: none;
+}
 
-  .gate-starfield {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-      radial-gradient(1.4px 1.4px at 14% 24%, rgba(255, 232, 168, 0.55) 0%, transparent 100%),
-      radial-gradient(1.2px 1.2px at 26% 72%, rgba(244, 196, 78, 0.42) 0%, transparent 100%),
-      radial-gradient(1.5px 1.5px at 78% 19%, rgba(255, 240, 196, 0.52) 0%, transparent 100%),
-      radial-gradient(1.2px 1.2px at 84% 68%, rgba(244, 196, 78, 0.38) 0%, transparent 100%),
-      radial-gradient(1px 1px at 41% 16%, rgba(255, 236, 180, 0.4) 0%, transparent 100%),
-      radial-gradient(1.3px 1.3px at 62% 81%, rgba(255, 236, 180, 0.45) 0%, transparent 100%),
-      radial-gradient(1px 1px at 91% 42%, rgba(244, 196, 78, 0.36) 0%, transparent 100%),
-      radial-gradient(1.2px 1.2px at 9% 56%, rgba(255, 240, 196, 0.4) 0%, transparent 100%);
-    animation: gateStarTwinkle 4.5s ease-in-out infinite alternate;
-  }
+.gate-starfield {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 24%, rgba(255, 232, 168, 0.6) 0%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 26% 72%, rgba(244, 196, 78, 0.45) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 78% 19%, rgba(255, 240, 196, 0.56) 0%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 84% 68%, rgba(244, 196, 78, 0.42) 0%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 41% 16%, rgba(255, 236, 180, 0.44) 0%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 62% 81%, rgba(255, 236, 180, 0.48) 0%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 91% 42%, rgba(244, 196, 78, 0.38) 0%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 9% 56%, rgba(255, 240, 196, 0.44) 0%, transparent 100%);
+  animation: gateStarTwinkle 4.5s ease-in-out infinite alternate;
+}
 
-  .intro-star-trigger {
-    position: relative;
-    width: calc(var(--u) * 20);
-    height: calc(var(--u) * 20);
-    border: none;
-    border-radius: 50%;
-    background: transparent;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    outline: none;
-    transition: transform 0.45s var(--e);
-  }
-  .intro-star-trigger:focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 8px;
-  }
-  .intro-star-trigger:hover {
-    transform: scale3d(1.08, 1.08, 1);
-  }
-  .intro-star-trigger:active {
-    transform: scale3d(0.96, 0.96, 1);
-  }
+.intro-star-trigger {
+  position: relative;
+  z-index: 3;
+  width: calc(var(--u) * 19.5);
+  height: calc(var(--u) * 19.5);
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.45s var(--e);
+}
+.intro-star-trigger:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 8px;
+}
+.intro-star-trigger:hover {
+  transform: scale3d(1.08, 1.08, 1);
+}
+.intro-star-trigger:active {
+  transform: scale3d(0.96, 0.96, 1);
+}
 
-  .gate-aura {
-    position: absolute;
-    inset: -26%;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(244, 196, 78, 0.32) 0%, rgba(184, 29, 29, 0.14) 42%, transparent 70%);
-    animation: gateAuraBreath 3.4s ease-in-out infinite alternate;
-    pointer-events: none;
-    transition: opacity 0.35s ease, transform 0.45s var(--e);
-  }
-  .intro-star-trigger:hover .gate-aura {
-    transform: scale3d(1.22, 1.22, 1);
-    background: radial-gradient(circle, rgba(255, 226, 132, 0.46) 0%, rgba(184, 29, 29, 0.22) 45%, transparent 72%);
-  }
+.gate-aura {
+  position: absolute;
+  inset: -28%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 196, 78, 0.36) 0%, rgba(184, 29, 29, 0.16) 44%, transparent 72%);
+  animation: gateAuraBreath 3.4s ease-in-out infinite alternate;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.45s var(--e);
+}
+.intro-star-trigger:hover .gate-aura {
+  transform: scale3d(1.22, 1.22, 1);
+  background: radial-gradient(circle, rgba(255, 226, 132, 0.5) 0%, rgba(184, 29, 29, 0.25) 46%, transparent 74%);
+}
 
-  .gate-ripple {
-    position: absolute;
-    inset: 12%;
-    border-radius: 50%;
-    border: 1px solid rgba(244, 196, 78, 0.52);
-    opacity: 0;
-    pointer-events: none;
-    animation: gateRippleOut 3s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-  }
-  .gate-ripple.r2 {
-    animation-delay: 1.5s;
-  }
+.gate-ripple {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 196, 78, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  animation: gateRippleOut 3s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+.gate-ripple.r2 { animation-delay: 1.5s; }
 
-  .gate-ring-outer {
-    position: absolute;
-    inset: 4%;
-    border-radius: 50%;
-    border: 1px dashed rgba(244, 196, 78, 0.36);
-    animation: slowSpin 34s linear infinite;
-    pointer-events: none;
-    transition: border-color 0.35s ease;
-  }
-  .gate-ring-inner {
-    position: absolute;
-    inset: 16%;
-    border-radius: 50%;
-    border: 1px solid rgba(244, 196, 78, 0.24);
-    animation: reverseSpin 22s linear infinite;
-    pointer-events: none;
-  }
-  .gate-ring-inner::before,
-  .gate-ring-inner::after {
-    content: '';
-    position: absolute;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--gold-bright);
-    box-shadow: 0 0 10px var(--gold);
-    left: 50%;
-    margin-left: -3px;
-  }
-  .gate-ring-inner::before { top: -3px; }
-  .gate-ring-inner::after { bottom: -3px; }
+.gate-ring-outer {
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  border: 1px dashed rgba(244, 196, 78, 0.4);
+  animation: slowSpin 34s linear infinite;
+  pointer-events: none;
+  transition: border-color 0.35s ease;
+}
+.gate-ring-inner {
+  position: absolute;
+  inset: 16%;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 196, 78, 0.28);
+  animation: reverseSpin 22s linear infinite;
+  pointer-events: none;
+}
+.gate-ring-inner::before,
+.gate-ring-inner::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 10px var(--gold);
+  left: 50%;
+  margin-left: -3px;
+}
+.gate-ring-inner::before { top: -3px; }
+.gate-ring-inner::after { bottom: -3px; }
+.intro-star-trigger:hover .gate-ring-outer {
+  border-color: rgba(255, 228, 148, 0.78);
+}
 
-  .intro-star-trigger:hover .gate-ring-outer {
-    border-color: rgba(255, 228, 148, 0.72);
-  }
+.gate-star-svg {
+  position: relative;
+  z-index: 2;
+  width: calc(var(--u) * 10.2);
+  height: calc(var(--u) * 10.2);
+  overflow: visible;
+  filter:
+    drop-shadow(0 0 18px rgba(244, 196, 78, 0.8))
+    drop-shadow(0 0 44px rgba(244, 196, 78, 0.38));
+  animation: gateStarFloat 3.6s ease-in-out infinite alternate;
+  transition: filter 0.35s ease, transform 0.45s var(--e);
+}
+.intro-star-trigger:hover .gate-star-svg {
+  filter:
+    drop-shadow(0 0 28px rgba(255, 240, 180, 0.98))
+    drop-shadow(0 0 68px rgba(244, 196, 78, 0.68));
+}
 
-  .gate-star-svg {
-    position: relative;
-    z-index: 2;
-    width: calc(var(--u) * 10.2);
-    height: calc(var(--u) * 10.2);
-    overflow: visible;
-    filter:
-      drop-shadow(0 0 18px rgba(244, 196, 78, 0.78))
-      drop-shadow(0 0 42px rgba(244, 196, 78, 0.36));
-    animation: gateStarFloat 3.6s ease-in-out infinite alternate;
-    transition: filter 0.35s ease, transform 0.45s var(--e);
-  }
-  .intro-star-trigger:hover .gate-star-svg {
-    filter:
-      drop-shadow(0 0 26px rgba(255, 240, 180, 0.96))
-      drop-shadow(0 0 64px rgba(244, 196, 78, 0.65));
-  }
+.gate-nova-flash {
+  position: absolute;
+  width: calc(var(--u) * 12);
+  height: calc(var(--u) * 12);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #ffe9a8 35%, rgba(244, 196, 78, 0.45) 62%, transparent 78%);
+  opacity: 0;
+  transform: scale3d(0.2, 0.2, 1);
+  pointer-events: none;
+  z-index: 5;
+}
 
-  .gate-nova-flash {
-    position: absolute;
-    width: calc(var(--u) * 12);
-    height: calc(var(--u) * 12);
-    border-radius: 50%;
-    background: radial-gradient(circle, #ffffff 0%, #ffe9a8 35%, rgba(244, 196, 78, 0.45) 62%, transparent 78%);
-    opacity: 0;
-    transform: scale3d(0.2, 0.2, 1);
-    pointer-events: none;
-    z-index: 5;
-  }
+.gate-prompt {
+  position: relative;
+  z-index: 3;
+  margin-top: calc(var(--u) * 2.2);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 0.48);
+  transition: opacity 0.35s ease, transform 0.4s var(--e);
+}
+.gate-prompt-main {
+  font-family: var(--f-disp);
+  font-size: calc(var(--u) * 1.42);
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 238, 186, 0.95);
+  text-shadow: 0 0 20px rgba(244, 196, 78, 0.42);
+  animation: gatePromptPulse 2.8s ease-in-out infinite alternate;
+}
+.gate-prompt-sub {
+  font-family: var(--f-script);
+  font-style: italic;
+  font-size: calc(var(--u) * 1.18);
+  color: rgba(252, 246, 234, 0.68);
+  letter-spacing: 0.03em;
+}
 
-  .gate-prompt {
-    margin-top: calc(var(--u) * 2.4);
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: calc(var(--u) * 0.45);
-    transition: opacity 0.35s ease, transform 0.4s var(--e);
-  }
-  .gate-prompt-main {
-    font-family: var(--f-disp);
-    font-size: calc(var(--u) * 1.38);
-    font-weight: 600;
-    letter-spacing: 0.34em;
-    text-transform: uppercase;
-    color: rgba(255, 236, 182, 0.9);
-    text-shadow: 0 0 18px rgba(244, 196, 78, 0.35);
-    animation: gatePromptPulse 2.8s ease-in-out infinite alternate;
-  }
-  .gate-prompt-sub {
-    font-family: var(--f-script);
-    font-style: italic;
-    font-size: calc(var(--u) * 1.18);
-    color: rgba(252, 246, 234, 0.48);
-    letter-spacing: 0.04em;
-  }
+.gate-skip-btn {
+  position: absolute;
+  z-index: 4;
+  bottom: calc(var(--u) * 2.4);
+  right: calc(var(--u) * 3.2);
+  opacity: 0.65;
+  transition: opacity 0.28s ease, background-color 0.24s ease, border-color 0.24s ease;
+}
+.gate-skip-btn:hover { opacity: 1; }
 
-  .gate-skip-btn {
-    position: absolute;
-    bottom: calc(var(--u) * 2.4);
-    right: calc(var(--u) * 3.2);
-    opacity: 0.45;
-    transition: opacity 0.28s ease, background-color 0.24s ease, border-color 0.24s ease;
-  }
-  .gate-skip-btn:hover {
-    opacity: 1;
-  }
+#intro-star-gate.is-igniting .intro-star-trigger {
+  transform: scale3d(1.75, 1.75, 1);
+  opacity: 0;
+  transition: transform 0.62s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.55s ease 0.1s;
+}
+#intro-star-gate.is-igniting .gate-eyebrow,
+#intro-star-gate.is-igniting .gate-prompt,
+#intro-star-gate.is-igniting .gate-skip-btn {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+}
+#intro-star-gate.is-igniting .gate-nova-flash {
+  animation: gateNovaBurst 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
 
-  /* Ignition burst state when star is clicked */
-  #intro-star-gate.is-igniting .intro-star-trigger {
-    transform: scale3d(1.75, 1.75, 1);
-    opacity: 0;
-    transition: transform 0.62s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.55s ease 0.1s;
-  }
-  #intro-star-gate.is-igniting .gate-prompt,
-  #intro-star-gate.is-igniting .gate-skip-btn {
-    opacity: 0;
-    transform: translate3d(0, 12px, 0);
-  }
-  #intro-star-gate.is-igniting .gate-nova-flash {
-    animation: gateNovaBurst 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
+@keyframes gatePhotoBreath {
+  0% { transform: scale3d(1, 1, 1); }
+  100% { transform: scale3d(1.08, 1.08, 1); }
+}
+@keyframes gateStarTwinkle {
+  0% { opacity: 0.48; }
+  100% { opacity: 0.95; }
+}
+@keyframes gateAuraBreath {
+  0% { opacity: 0.68; transform: scale3d(0.94, 0.94, 1); }
+  100% { opacity: 1; transform: scale3d(1.08, 1.08, 1); }
+}
+@keyframes gateStarFloat {
+  0% { transform: scale3d(0.97, 0.97, 1); }
+  100% { transform: scale3d(1.04, 1.04, 1); }
+}
+@keyframes gateRippleOut {
+  0% { opacity: 0.65; transform: scale3d(0.76, 0.76, 1); }
+  100% { opacity: 0; transform: scale3d(1.58, 1.58, 1); }
+}
+@keyframes gatePromptPulse {
+  0% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+@keyframes gateNovaBurst {
+  0% { opacity: 0; transform: scale3d(0.25, 0.25, 1); }
+  35% { opacity: 0.98; transform: scale3d(3.2, 3.2, 1); }
+  100% { opacity: 0; transform: scale3d(6.8, 6.8, 1); }
+}
 
-  @keyframes gateStarTwinkle {
-    0% { opacity: 0.48; }
-    100% { opacity: 0.95; }
-  }
-  @keyframes gateAuraBreath {
-    0% { opacity: 0.68; transform: scale3d(0.94, 0.94, 1); }
-    100% { opacity: 1; transform: scale3d(1.08, 1.08, 1); }
-  }
-  @keyframes gateStarFloat {
-    0% { transform: scale3d(0.97, 0.97, 1); }
-    100% { transform: scale3d(1.04, 1.04, 1); }
-  }
-  @keyframes gateRippleOut {
-    0% { opacity: 0.65; transform: scale3d(0.76, 0.76, 1); }
-    100% { opacity: 0; transform: scale3d(1.58, 1.58, 1); }
-  }
-  @keyframes gatePromptPulse {
-    0% { opacity: 0.64; }
-    100% { opacity: 1; }
-  }
-  @keyframes gateNovaBurst {
-    0% { opacity: 0; transform: scale3d(0.25, 0.25, 1); }
-    35% { opacity: 0.98; transform: scale3d(3.2, 3.2, 1); }
-    100% { opacity: 0; transform: scale3d(6.8, 6.8, 1); }
-  }
+/* Double ornate museum curtains */
+.intro-curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.4%;
+  z-index: 1;
+  background:
+    radial-gradient(110% 85% at 50% 50%, rgba(112, 18, 14, 0.76) 0%, rgba(28, 9, 7, 0.97) 56%, #090403 100%);
+  will-change: transform;
+  transition: transform 1.08s cubic-bezier(0.76, 0, 0.24, 1);
+  overflow: hidden;
+}
+.intro-curtain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(244, 196, 78, 0.032) 0px, rgba(244, 196, 78, 0.032) 1px, transparent 1px, transparent 22px),
+    repeating-linear-gradient(-45deg, rgba(244, 196, 78, 0.025) 0px, rgba(244, 196, 78, 0.025) 1px, transparent 1px, transparent 22px);
+  opacity: 0.7;
+}
+.intro-curtain-l {
+  left: 0;
+  border-right: 1px solid rgba(244, 196, 78, 0.42);
+  box-shadow: inset -24px 0 60px rgba(0, 0, 0, 0.65);
+}
+.intro-curtain-r {
+  right: 0;
+  border-left: 1px solid rgba(244, 196, 78, 0.42);
+  box-shadow: inset 24px 0 60px rgba(0, 0, 0, 0.65);
+}
+.intro-curtain-l::after,
+.intro-curtain-r::after {
+  content: '';
+  position: absolute;
+  top: 8%;
+  bottom: 8%;
+  width: calc(var(--u) * 0.55);
+  border-top: 1px solid rgba(244, 196, 78, 0.55);
+  border-bottom: 1px solid rgba(244, 196, 78, 0.55);
+  opacity: 0.55;
+}
+.intro-curtain-l::after { right: calc(var(--u) * 1.1); border-right: 1px solid rgba(244, 196, 78, 0.32); }
+.intro-curtain-r::after { left: calc(var(--u) * 1.1); border-left: 1px solid rgba(244, 196, 78, 0.32); }
 
-  /* Double ornate museum curtains */
-  .intro-curtain {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 50.4%;
-    z-index: 1;
-    background:
-      radial-gradient(110% 85% at 50% 50%, rgba(112, 18, 14, 0.72) 0%, rgba(28, 9, 7, 0.96) 56%, #090403 100%);
-    will-change: transform;
-    transition: transform 1.08s cubic-bezier(0.76, 0, 0.24, 1);
-    overflow: hidden;
-  }
-  .intro-curtain::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image:
-      repeating-linear-gradient(
-        45deg,
-        rgba(244, 196, 78, 0.032) 0px,
-        rgba(244, 196, 78, 0.032) 1px,
-        transparent 1px,
-        transparent 22px
-      ),
-      repeating-linear-gradient(
-        -45deg,
-        rgba(244, 196, 78, 0.025) 0px,
-        rgba(244, 196, 78, 0.025) 1px,
-        transparent 1px,
-        transparent 22px
-      );
-    opacity: 0.7;
-  }
-  .intro-curtain-l {
-    left: 0;
-    border-right: 1px solid rgba(244, 196, 78, 0.42);
-    box-shadow: inset -24px 0 60px rgba(0, 0, 0, 0.65);
-  }
-  .intro-curtain-r {
-    right: 0;
-    border-left: 1px solid rgba(244, 196, 78, 0.42);
-    box-shadow: inset 24px 0 60px rgba(0, 0, 0, 0.65);
-  }
-  .intro-curtain-l::after,
-  .intro-curtain-r::after {
-    content: '';
-    position: absolute;
-    top: 8%;
-    bottom: 8%;
-    width: calc(var(--u) * 0.55);
-    border-top: 1px solid rgba(244, 196, 78, 0.55);
-    border-bottom: 1px solid rgba(244, 196, 78, 0.55);
-    opacity: 0.55;
-  }
-  .intro-curtain-l::after {
-    right: calc(var(--u) * 1.1);
-    border-right: 1px solid rgba(244, 196, 78, 0.32);
-  }
-  .intro-curtain-r::after {
-    left: calc(var(--u) * 1.1);
-    border-left: 1px solid rgba(244, 196, 78, 0.32);
-  }
+#pc-intro.is-leaving .intro-curtain-l { transform: translate3d(-104%, 0, 0); }
+#pc-intro.is-leaving .intro-curtain-r { transform: translate3d(104%, 0, 0); }
 
-  #pc-intro.is-leaving .intro-curtain-l {
-    transform: translate3d(-104%, 0, 0);
-  }
-  #pc-intro.is-leaving .intro-curtain-r {
-    transform: translate3d(104%, 0, 0);
-  }
+.intro-seam-flash {
+  position: absolute;
+  top: 0; bottom: 0; left: 50%;
+  width: calc(var(--u) * 1.2);
+  margin-left: calc(var(--u) * -0.6);
+  z-index: 28;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(180deg, transparent 0%, #fff4cf 22%, #f4c44e 50%, #fff4cf 78%, transparent 100%);
+  filter: blur(6px);
+}
+#pc-intro.is-leaving .intro-seam-flash {
+  animation: introSeamFlash 0.95s var(--e) forwards;
+}
 
-  /* Central golden seam flash on reveal */
-  .intro-seam-flash {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    width: calc(var(--u) * 1.2);
-    margin-left: calc(var(--u) * -0.6);
-    z-index: 25;
-    pointer-events: none;
-    opacity: 0;
-    background: linear-gradient(180deg, transparent 0%, #fff4cf 22%, #f4c44e 50%, #fff4cf 78%, transparent 100%);
-    filter: blur(6px);
-  }
-  #pc-intro.is-leaving .intro-seam-flash {
-    animation: introSeamFlash 0.95s var(--e) forwards;
-  }
+/* ACT 1: Full-Bleed Real-Photo Documentary Video Stage (intro.mp4) */
+.intro-film-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: #000;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.65s ease, visibility 0s linear 0.65s;
+}
+#pc-intro[data-act="1"] .intro-film-stage {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.5s ease, visibility 0s linear 0s;
+}
+#pc-intro.is-leaving .intro-film-stage {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+#intro-film {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #000;
+}
 
-  /* Dedicated particle & shockwave canvas */
-  #intro-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 4;
-    pointer-events: none;
-    transition: opacity 0.65s ease;
-  }
-  #pc-intro.is-leaving #intro-canvas {
-    opacity: 0;
-  }
+/* Fallback real-photo Ken Burns reel if intro.mp4 is absent */
+#intro-fallback-reel {
+  display: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #050202;
+}
+.intro-film-stage.use-fallback #intro-film { display: none; }
+.intro-film-stage.use-fallback #intro-fallback-reel { display: block; }
+.fb-slide-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.45) contrast(1.14) brightness(0.76);
+  transform: scale3d(1.02, 1.02, 1);
+  transition: opacity 0.85s ease, transform 4.5s ease-out;
+}
+.fb-slide-img.is-zooming {
+  transform: scale3d(1.13, 1.13, 1);
+}
+.fb-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, #000 0%, rgba(0,0,0,0.75) 11%, transparent 24%, transparent 62%, rgba(0,0,0,0.88) 88%, #000 100%);
+}
+.fb-caption-box {
+  position: absolute;
+  left: calc(var(--u) * 7.5);
+  bottom: calc(var(--u) * 9.5);
+  max-width: calc(var(--u) * 64);
+  z-index: 3;
+}
+.fb-year {
+  font-family: var(--f-disp);
+  font-size: calc(var(--u) * 7.4);
+  font-weight: 700;
+  line-height: 0.95;
+  color: var(--gold);
+  text-shadow: 0 6px 26px rgba(0, 0, 0, 0.88);
+}
+.fb-date {
+  margin-top: calc(var(--u) * 0.45);
+  font-family: var(--f-disp);
+  font-size: calc(var(--u) * 1.08);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+.fb-text {
+  margin-top: calc(var(--u) * 0.35);
+  font-size: calc(var(--u) * 1.42);
+  font-weight: 600;
+  line-height: 1.42;
+  color: #fff8eb;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+}
 
-  /* 3D perspective bronze drum dial */
-  .intro-drum-viewport {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    display: grid;
-    place-items: center;
-    perspective: 1100px;
-    pointer-events: none;
-    transition: opacity 0.6s ease, transform 0.85s var(--e);
-  }
-  #pc-intro.is-leaving .intro-drum-viewport {
-    opacity: 0;
-    transform: scale3d(1.18, 1.18, 1);
-  }
-  .intro-drum-3d {
-    position: relative;
-    width: calc(var(--u) * 68);
-    height: calc(var(--u) * 68);
-    transform-style: preserve-3d;
-    transform: rotateX(62deg) scale3d(1.22, 1.22, 1);
-    transition: transform 1.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s ease;
-    opacity: 0.42;
-  }
-  #pc-intro[data-act="2"] .intro-drum-3d {
-    transform: rotateX(32deg) scale3d(1.04, 1.04, 1);
-    opacity: 0.56;
-  }
-  #pc-intro[data-act="3"] .intro-drum-3d {
-    transform: rotateX(0deg) scale3d(0.96, 0.96, 1);
-    opacity: 0.48;
-  }
-  .intro-drum-glow {
-    position: absolute;
-    inset: 4%;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(244, 196, 78, 0.34) 0%, rgba(184, 29, 29, 0.22) 45%, transparent 72%);
-    animation: haloBeat 4.6s ease-in-out infinite alternate;
-  }
-  .intro-drum-outer,
-  .intro-drum-birds,
-  .intro-drum-core {
-    position: absolute;
-    inset: 0;
-    color: var(--gold);
-  }
-  .intro-drum-outer {
-    opacity: 0.52;
-    animation: slowSpin 64s linear infinite;
-  }
-  .intro-drum-birds {
-    inset: 14%;
-    opacity: 0.78;
-    animation: reverseSpin 42s linear infinite;
-  }
-  .intro-drum-core {
-    inset: 31%;
-    opacity: 0.95;
-    filter: drop-shadow(0 0 26px rgba(244, 196, 78, 0.65));
-    animation: corePulse 3.6s ease-in-out infinite alternate;
-  }
+/* ACT 2: Real Archival Backdrop + 3D Bronze Drum + Particles */
+.intro-lockup-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.85s ease;
+}
+#pc-intro[data-act="2"] .intro-lockup-bg {
+  opacity: 1;
+}
+#pc-intro.is-leaving .intro-lockup-bg {
+  opacity: 0;
+}
+.intro-lockup-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 52%;
+  opacity: 0.28;
+  filter: sepia(0.32) contrast(1.14) saturate(1.08);
+  animation: gatePhotoBreath 18s ease-in-out infinite alternate;
+}
+.intro-lockup-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(75% 65% at 50% 46%, rgba(156, 24, 18, 0.28) 0%, rgba(12, 5, 4, 0.9) 76%),
+    linear-gradient(180deg, rgba(8, 3, 2, 0.85) 0%, rgba(14, 6, 5, 0.38) 48%, rgba(8, 3, 2, 0.92) 100%);
+}
 
-  /* Anamorphic horizontal golden flare */
-  .intro-flare {
-    position: absolute;
-    top: 50%;
-    left: -10%;
-    right: -10%;
-    height: calc(var(--u) * 0.42);
-    z-index: 12;
-    pointer-events: none;
-    opacity: 0;
-    background: linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(244, 196, 78, 0.16) 20%,
-      rgba(255, 245, 208, 0.96) 50%,
-      rgba(244, 196, 78, 0.16) 80%,
-      transparent 100%
-    );
-    box-shadow: 0 0 calc(var(--u) * 3.2) calc(var(--u) * 0.6) rgba(244, 196, 78, 0.55);
-    transform: translate3d(0, -50%, 0) scaleX(0.2);
-  }
-  .intro-flare.pulse {
-    animation: introFlareSweep 1.05s var(--e) forwards;
-  }
+#intro-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 8;
+  pointer-events: none;
+  transition: opacity 0.65s ease;
+}
+#pc-intro[data-act="1"] #intro-canvas {
+  opacity: 0.28;
+}
+#pc-intro.is-leaving #intro-canvas {
+  opacity: 0;
+}
 
-  /* Subtle vignette & film frame inside intro */
-  .intro-vignette {
-    position: absolute;
-    inset: 0;
-    z-index: 5;
-    pointer-events: none;
-    background: radial-gradient(ellipse at center, transparent 42%, rgba(6, 2, 2, 0.74) 100%);
-    transition: opacity 0.65s ease;
-  }
-  #pc-intro.is-leaving .intro-vignette {
-    opacity: 0;
-  }
+.intro-drum-viewport {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  perspective: 1100px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.75s ease, transform 0.85s var(--e);
+}
+#pc-intro[data-act="2"] .intro-drum-viewport {
+  opacity: 1;
+}
+#pc-intro.is-leaving .intro-drum-viewport {
+  opacity: 0;
+  transform: scale3d(1.18, 1.18, 1);
+}
+.intro-drum-3d {
+  position: relative;
+  width: calc(var(--u) * 66);
+  height: calc(var(--u) * 66);
+  transform-style: preserve-3d;
+  transform: rotateX(18deg) scale3d(0.98, 0.98, 1);
+  transition: transform 1.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s ease;
+  opacity: 0.46;
+}
+.intro-drum-glow {
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 196, 78, 0.34) 0%, rgba(184, 29, 29, 0.22) 45%, transparent 72%);
+  animation: haloBeat 4.6s ease-in-out infinite alternate;
+}
+.intro-drum-outer,
+.intro-drum-birds,
+.intro-drum-core {
+  position: absolute;
+  inset: 0;
+  color: var(--gold);
+}
+.intro-drum-outer { opacity: 0.52; animation: slowSpin 64s linear infinite; }
+.intro-drum-birds { inset: 14%; opacity: 0.78; animation: reverseSpin 42s linear infinite; }
+.intro-drum-core {
+  inset: 31%;
+  opacity: 0.95;
+  filter: drop-shadow(0 0 26px rgba(244, 196, 78, 0.65));
+  animation: corePulse 3.6s ease-in-out infinite alternate;
+}
 
-  /* Cinematic Anamorphic Letterbox Bars */
-  .intro-bar {
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: calc(var(--u) * 5.2);
-    z-index: 20;
-    background: linear-gradient(180deg, #070302 0%, #100605 100%);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 calc(var(--u) * 3.2);
-    transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.6s ease;
-  }
-  .intro-bar-top {
-    top: 0;
-    border-bottom: 1px solid rgba(244, 196, 78, 0.28);
-  }
-  .intro-bar-bot {
-    bottom: 0;
-    border-top: 1px solid rgba(244, 196, 78, 0.28);
-  }
-  #pc-intro.is-leaving .intro-bar-top {
-    transform: translate3d(0, -110%, 0);
-  }
-  #pc-intro.is-leaving .intro-bar-bot {
-    transform: translate3d(0, 110%, 0);
-  }
+.intro-flare {
+  position: absolute;
+  top: 50%; left: -10%; right: -10%;
+  height: calc(var(--u) * 0.42);
+  z-index: 22;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(244, 196, 78, 0.16) 20%, rgba(255, 245, 208, 0.96) 50%, rgba(244, 196, 78, 0.16) 80%, transparent 100%);
+  box-shadow: 0 0 calc(var(--u) * 3.2) calc(var(--u) * 0.6) rgba(244, 196, 78, 0.55);
+  transform: translate3d(0, -50%, 0) scaleX(0.2);
+}
+.intro-flare.pulse {
+  animation: introFlareSweep 1.05s var(--e) forwards;
+}
 
-  .intro-meta {
-    display: inline-flex;
-    align-items: center;
-    gap: calc(var(--u) * 0.75);
-    font-family: var(--f-disp);
-    font-size: calc(var(--u) * 0.96);
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: rgba(255, 233, 168, 0.72);
-  }
-  .intro-rec-dot {
-    width: calc(var(--u) * 0.6);
-    height: calc(var(--u) * 0.6);
-    border-radius: 50%;
-    background: var(--red-bright);
-    box-shadow: 0 0 10px rgba(227, 44, 34, 0.85);
-    animation: introRecPulse 1.4s ease-in-out infinite;
-  }
+.intro-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 56%, rgba(6, 2, 2, 0.62) 100%);
+  transition: opacity 0.65s ease;
+}
+#pc-intro[data-act="1"] .intro-vignette { opacity: 0; }
+#pc-intro.is-leaving .intro-vignette { opacity: 0; }
 
-  /* Bottom bar 3-act cinema timeline */
-  .intro-timeline {
-    display: flex;
-    align-items: center;
-    gap: calc(var(--u) * 1.8);
-  }
-  .intro-tl-step {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: calc(var(--u) * 0.55);
-    font-family: var(--f-disp);
-    font-size: calc(var(--u) * 0.92);
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: rgba(252, 246, 234, 0.36);
-    cursor: pointer;
-    background: transparent;
-    border: none;
-    padding: calc(var(--u) * 0.3) 0;
-    transition: color 0.35s ease;
-  }
-  .intro-tl-step:hover {
-    color: rgba(255, 233, 168, 0.85);
-  }
-  .intro-tl-step .tl-dot {
-    width: calc(var(--u) * 0.52);
-    height: calc(var(--u) * 0.52);
-    border-radius: 50%;
-    border: 1.5px solid currentColor;
-    transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s var(--e);
-  }
-  .intro-tl-step.is-past {
-    color: rgba(244, 196, 78, 0.78);
-  }
-  .intro-tl-step.is-past .tl-dot {
-    background: var(--gold);
-  }
-  .intro-tl-step.is-now {
-    color: #fff6dc;
-  }
-  .intro-tl-step.is-now .tl-dot {
-    background: var(--gold);
-    box-shadow: 0 0 12px rgba(244, 196, 78, 0.9);
-    transform: scale(1.25);
-  }
-  .intro-tl-track {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: -1px;
-    height: 2px;
-    background: rgba(244, 196, 78, 0.12);
-    overflow: hidden;
-  }
-  .intro-tl-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #b81d1d 0%, #f4c44e 55%, #fff5d0 100%);
-    box-shadow: 0 0 12px rgba(244, 196, 78, 0.8);
-    transition: width 0.25s linear;
-  }
+/* Cinema Top & Bottom Bars */
+.intro-bar {
+  position: absolute;
+  left: 0; right: 0;
+  height: calc(var(--u) * 5);
+  z-index: 24;
+  background: linear-gradient(180deg, rgba(6, 3, 2, 0.92) 0%, rgba(14, 6, 5, 0.94) 100%);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 calc(var(--u) * 2.8);
+  transition: transform 0.72s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.45s ease;
+}
+.intro-bar-top {
+  top: 0;
+  border-bottom: 1px solid rgba(244, 196, 78, 0.28);
+}
+/* Hide top bar during ACT 1 so intro.mp4's own baked-in 1954-1975 timeline is 100% clear */
+#pc-intro[data-act="0"] .intro-bar-top,
+#pc-intro[data-act="1"] .intro-bar-top,
+#pc-intro.is-leaving .intro-bar-top {
+  transform: translate3d(0, -110%, 0);
+  opacity: 0;
+  pointer-events: none;
+}
 
-  .intro-bar-actions {
-    display: inline-flex;
-    align-items: center;
-    gap: calc(var(--u) * 0.8);
-  }
-  .intro-ctrl-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: calc(var(--u) * 0.45);
-    padding: calc(var(--u) * 0.38) calc(var(--u) * 1.05);
-    border-radius: 999px;
-    border: 1px solid rgba(244, 196, 78, 0.34);
-    background: rgba(244, 196, 78, 0.07);
-    color: rgba(255, 240, 200, 0.88);
-    font-family: var(--f-body);
-    font-size: calc(var(--u) * 0.9);
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    cursor: pointer;
-    transition: background-color 0.24s ease, border-color 0.24s ease, color 0.24s ease, transform 0.24s var(--e);
-  }
-  .intro-ctrl-btn:hover {
-    background: rgba(244, 196, 78, 0.18);
-    border-color: var(--gold);
-    color: #fff;
-    transform: translate3d(0, -1px, 0);
-  }
-  .intro-ctrl-btn.sound-on {
-    background: rgba(244, 196, 78, 0.2);
-    border-color: var(--gold);
-    color: var(--gold-bright);
-  }
-  .intro-ctrl-btn kbd {
-    font-family: var(--f-disp);
-    font-size: 0.85em;
-    padding: 0.05em 0.4em;
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(244, 196, 78, 0.35);
-    color: var(--gold-bright);
-  }
+.intro-bar-bot {
+  bottom: 0;
+  height: calc(var(--u) * 4.85);
+  border-top: 1px solid rgba(244, 196, 78, 0.26);
+  gap: calc(var(--u) * 1.1);
+}
+#pc-intro[data-act="0"] .intro-bar-bot,
+#pc-intro.is-leaving .intro-bar-bot {
+  transform: translate3d(0, 110%, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+/* Auto-dim bottom bar during ACT 1 when mouse is idle so captions shine cleanly */
+#pc-intro[data-act="1"].dock-idle .intro-bar-bot {
+  opacity: 0.34;
+}
+#pc-intro[data-act="1"] .intro-bar-bot:hover {
+  opacity: 1 !important;
+}
 
-  /* Central Cinema Stage (Acts 1, 2, 3) */
-  .intro-stage-content {
-    position: absolute;
-    inset: calc(var(--u) * 5.2) 0;
-    z-index: 10;
-    display: grid;
-    place-items: center;
-    transition: opacity 0.55s ease, transform 0.72s var(--e);
-  }
-  #pc-intro.is-leaving .intro-stage-content {
-    opacity: 0;
-    transform: scale3d(1.06, 1.06, 1);
-  }
+.intro-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.7);
+  font-family: var(--f-disp);
+  font-size: calc(var(--u) * 0.94);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 233, 168, 0.78);
+}
+.intro-rec-dot {
+  width: calc(var(--u) * 0.58);
+  height: calc(var(--u) * 0.58);
+  border-radius: 50%;
+  background: var(--red-bright);
+  box-shadow: 0 0 10px rgba(227, 44, 34, 0.85);
+  animation: introRecPulse 1.4s ease-in-out infinite;
+}
 
-  .intro-act {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 0 calc(var(--u) * 7);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: scale3d(0.95, 0.95, 1) translate3d(0, 14px, 0);
-    transition: opacity 0.72s var(--e), transform 0.85s var(--e), visibility 0s linear 0.72s;
-  }
-  .intro-act.is-visible {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
-    transition: opacity 0.72s var(--e), transform 0.85s var(--e), visibility 0s linear 0s;
-  }
-  .intro-act.is-exiting {
-    opacity: 0;
-    transform: scale3d(1.06, 1.06, 1) translate3d(0, -10px, 0);
-    transition: opacity 0.52s ease, transform 0.6s ease, visibility 0s linear 0.52s;
-  }
+/* Interactive Scrubber Track on Top Edge of Bottom Bar */
+.intro-tl-track {
+  position: absolute;
+  left: 0; right: 0;
+  top: -4px;
+  height: 6px;
+  background: rgba(244, 196, 78, 0.16);
+  cursor: pointer;
+  overflow: hidden;
+  transition: height 0.2s ease;
+}
+.intro-bar-bot:hover .intro-tl-track {
+  height: 8px;
+  top: -5px;
+}
+.intro-tl-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #b81d1d 0%, #f4c44e 62%, #fff5d0 100%);
+  box-shadow: 0 0 12px rgba(244, 196, 78, 0.85);
+  transition: width 0.12s linear;
+}
 
-  /* ACT 1: Historical Chronometer 1954 -> 1975 */
-  .intro-act1-kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: calc(var(--u) * 0.9);
-    font-family: var(--f-disp);
-    font-size: calc(var(--u) * 1.28);
-    font-weight: 600;
-    letter-spacing: 0.34em;
-    text-transform: uppercase;
-    color: var(--gold-soft);
-    margin-bottom: calc(var(--u) * 1.2);
-  }
-  .intro-act1-kicker::before,
-  .intro-act1-kicker::after {
-    content: '';
-    width: calc(var(--u) * 4.5);
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--gold));
-  }
-  .intro-act1-kicker::after {
-    background: linear-gradient(90deg, var(--gold), transparent);
-  }
+.intro-dock-left {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.65);
+  flex: none;
+}
+.intro-timecode {
+  font-family: var(--f-disp);
+  font-size: calc(var(--u) * 0.88);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(255, 236, 188, 0.82);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 
-  .intro-year-wrap {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: calc(var(--u) * 0.6) calc(var(--u) * 3.5);
-  }
-  .intro-year {
-    font-family: var(--f-disp);
-    font-size: calc(var(--u) * 13.5);
-    font-weight: 700;
-    line-height: 0.95;
-    letter-spacing: 0.1em;
-    font-variant-numeric: tabular-nums;
-    background: linear-gradient(180deg, #ffffff 0%, #fff4cf 26%, #f8cf68 58%, #b97714 86%, #ffe8a3 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-    filter: drop-shadow(0 8px 34px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 36px rgba(244, 196, 78, 0.35));
-    transition: transform 0.32s var(--e-spring), filter 0.32s ease;
-  }
-  .intro-year.is-locked {
-    transform: scale3d(1.08, 1.08, 1);
-    filter: drop-shadow(0 10px 42px rgba(184, 29, 29, 0.65)) drop-shadow(0 0 54px rgba(255, 224, 128, 0.72));
-  }
+.intro-timeline {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.95);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.intro-timeline::-webkit-scrollbar { display: none; }
 
-  .intro-milestone-box {
-    margin-top: calc(var(--u) * 1.6);
-    min-height: calc(var(--u) * 3.8);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: calc(var(--u) * 0.55);
-  }
-  .intro-milestone-date {
-    font-family: var(--f-disp);
-    font-size: calc(var(--u) * 1.32);
-    font-weight: 700;
-    letter-spacing: 0.28em;
-    color: var(--gold);
-    text-transform: uppercase;
-  }
-  .intro-milestone-label {
-    font-family: var(--f-script);
-    font-style: italic;
-    font-size: calc(var(--u) * 1.75);
-    color: #fff6e5;
-    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
-    transition: opacity 0.24s ease, transform 0.24s var(--e);
-  }
+.intro-tl-step {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.42);
+  font-family: var(--f-disp);
+  font-size: calc(var(--u) * 0.84);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(252, 246, 234, 0.44);
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: calc(var(--u) * 0.26) calc(var(--u) * 0.35);
+  white-space: nowrap;
+  transition: color 0.28s ease;
+}
+.intro-tl-step:hover { color: rgba(255, 233, 168, 0.92); }
+.intro-tl-step .tl-dot {
+  width: calc(var(--u) * 0.46);
+  height: calc(var(--u) * 0.46);
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  transition: background-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s var(--e);
+}
+.intro-tl-step.is-past { color: rgba(244, 196, 78, 0.8); }
+.intro-tl-step.is-past .tl-dot { background: var(--gold); }
+.intro-tl-step.is-now { color: #fff8e4; }
+.intro-tl-step.is-now .tl-dot {
+  background: var(--gold);
+  box-shadow: 0 0 10px rgba(244, 196, 78, 0.9);
+  transform: scale(1.25);
+}
 
-  /* ACT 2: Self-Drawing Star & Historical Epigraph */
-  .intro-star-emblem {
-    position: relative;
-    width: calc(var(--u) * 11.2);
-    height: calc(var(--u) * 11.2);
-    margin-bottom: calc(var(--u) * 2.2);
-    display: grid;
-    place-items: center;
-  }
-  .intro-star-ring {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    border: 1px dashed rgba(244, 196, 78, 0.52);
-    animation: slowSpin 24s linear infinite;
-  }
-  .intro-star-ring::before {
-    content: '';
-    position: absolute;
-    inset: calc(var(--u) * 0.7);
-    border-radius: 50%;
-    border: 1px solid rgba(244, 196, 78, 0.25);
-  }
-  .intro-star-svg {
-    width: 68%;
-    height: 68%;
-    overflow: visible;
-    filter: drop-shadow(0 0 24px rgba(244, 196, 78, 0.65));
-  }
-  .intro-star-path {
-    fill: rgba(244, 196, 78, 0);
-    stroke: #ffe599;
-    stroke-width: 2.2;
-    stroke-dasharray: 340;
-    stroke-dashoffset: 340;
-  }
-  .intro-act.is-visible .intro-star-path {
-    animation:
-      introStarDraw 1.15s cubic-bezier(0.35, 0, 0.2, 1) 0.1s forwards,
-      introStarFill 0.7s ease 0.85s forwards;
-  }
+.intro-bar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.55);
+  flex: none;
+}
+.intro-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.38);
+  padding: calc(var(--u) * 0.34) calc(var(--u) * 0.88);
+  border-radius: 999px;
+  border: 1px solid rgba(244, 196, 78, 0.36);
+  background: rgba(244, 196, 78, 0.08);
+  color: rgba(255, 240, 200, 0.9);
+  font-family: var(--f-body);
+  font-size: calc(var(--u) * 0.84);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s var(--e);
+}
+.intro-ctrl-btn:hover {
+  background: rgba(244, 196, 78, 0.2);
+  border-color: var(--gold);
+  color: #fff;
+  transform: translate3d(0, -1px, 0);
+}
+.intro-ctrl-btn.sound-on {
+  background: rgba(244, 196, 78, 0.2);
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+.intro-ctrl-btn.accent {
+  background: linear-gradient(135deg, rgba(209, 35, 30, 0.85) 0%, rgba(138, 17, 17, 0.9) 100%);
+  border-color: rgba(244, 196, 78, 0.72);
+  color: #fff8eb;
+}
+#pc-intro[data-act="2"] #intro-play-btn,
+#pc-intro[data-act="2"] #intro-timecode,
+#pc-intro[data-act="2"] #intro-to-lockup-btn {
+  display: none;
+}
+.intro-ctrl-btn kbd {
+  font-family: var(--f-disp);
+  font-size: 0.85em;
+  padding: 0.04em 0.38em;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(244, 196, 78, 0.35);
+  color: var(--gold-bright);
+}
 
-  .intro-quote {
-    font-family: var(--f-head);
-    font-style: italic;
-    font-weight: 800;
-    font-size: calc(var(--u) * 4.35);
-    line-height: 1.28;
-    letter-spacing: 0.01em;
-    max-width: calc(var(--u) * 74);
-    padding: 0.22em 0.14em;
-    margin: -0.22em 0;
-    background: linear-gradient(180deg, #ffffff 0%, #fff6dc 48%, #f4c44e 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-    filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.78));
-    opacity: 0;
-    transform: translate3d(0, 22px, 0);
-  }
-  .intro-act.is-visible .intro-quote {
-    animation: riseIn 0.88s var(--e) 0.35s forwards;
-  }
-  .intro-quote-rule {
-    width: calc(var(--u) * 26);
-    height: calc(var(--u) * 2);
-    color: var(--gold);
-    margin: calc(var(--u) * 1.4) 0 calc(var(--u) * 1.1);
-    opacity: 0;
-  }
-  .intro-act.is-visible .intro-quote-rule {
-    animation: ornReveal 0.75s var(--e) 0.75s forwards;
-  }
-  .intro-quote-author {
-    font-family: var(--f-disp);
-    font-size: calc(var(--u) * 1.38);
-    font-weight: 600;
-    letter-spacing: 0.32em;
-    text-transform: uppercase;
-    color: var(--gold-bright);
-    opacity: 0;
-    transform: translate3d(0, 12px, 0);
-  }
-  .intro-act.is-visible .intro-quote-author {
-    animation: riseIn 0.7s var(--e) 0.95s forwards;
-  }
+/* Central Cinema Stage (ACT 2: Monumental Title Lockup) */
+.intro-stage-content {
+  position: absolute;
+  inset: calc(var(--u) * 5) 0 calc(var(--u) * 4.85) 0;
+  z-index: 14;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transition: opacity 0.55s ease, transform 0.72s var(--e);
+}
+#pc-intro[data-act="2"] .intro-stage-content {
+  pointer-events: auto;
+}
+#pc-intro.is-leaving .intro-stage-content {
+  opacity: 0;
+  transform: scale3d(1.06, 1.06, 1);
+  pointer-events: none;
+}
 
-  /* ACT 3: Monumental Title Lockup & Enter CTA */
-  .intro-badge-top {
-    display: inline-flex;
-    align-items: center;
-    gap: calc(var(--u) * 0.85);
-    padding: calc(var(--u) * 0.48) calc(var(--u) * 1.8);
-    border-radius: 999px;
-    background: linear-gradient(135deg, rgba(184, 29, 29, 0.38) 0%, rgba(244, 196, 78, 0.14) 100%);
-    border: 1px solid rgba(244, 196, 78, 0.62);
-    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 240, 190, 0.25);
-    font-family: var(--f-disp);
-    font-size: calc(var(--u) * 1.12);
-    font-weight: 700;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--gold-bright);
-    margin-bottom: calc(var(--u) * 1.5);
-    opacity: 0;
-    transform: translate3d(0, 14px, 0);
-  }
-  .intro-act.is-visible .intro-badge-top {
-    animation: riseIn 0.68s var(--e) 0.1s forwards;
-  }
+.intro-act {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 calc(var(--u) * 6);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale3d(0.95, 0.95, 1) translate3d(0, 14px, 0);
+  transition: opacity 0.72s var(--e), transform 0.85s var(--e), visibility 0s linear 0.72s;
+}
+.intro-act.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
+  transition: opacity 0.72s var(--e), transform 0.85s var(--e), visibility 0s linear 0s;
+}
 
-  .intro-hero-title {
-    position: relative;
-    font-family: var(--f-disp);
-    font-weight: 700;
-    font-size: calc(var(--u) * 5.85);
-    line-height: 1.1;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    margin-top: -0.34em;
-    margin-bottom: -0.2em;
-    filter: drop-shadow(0 4px 0 rgba(92, 46, 8, 0.9)) drop-shadow(0 16px 36px rgba(0, 0, 0, 0.85));
-    opacity: 0;
-    transform: scale3d(0.92, 0.92, 1) translate3d(0, 16px, 0);
-  }
-  .intro-act.is-visible .intro-hero-title {
-    animation: introTitleLock 0.92s var(--e) 0.22s forwards;
-  }
-  .intro-hero-line {
-    display: block;
-    padding: 0.42em 0.1em 0.26em;
-    background: linear-gradient(110deg, #fffdf4 0%, #ffe699 24%, #f4c44e 44%, #ffffff 50%, #e5a324 58%, #ffe9a8 82%, #fffdf4 100%);
-    background-size: 230% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-    animation: introGoldSheen 4.8s ease-in-out infinite;
-  }
-  .intro-hero-line.is-accent {
-    font-size: 0.84em;
-    letter-spacing: 0.09em;
-    margin-top: -0.44em;
-  }
+.intro-badge-top {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.85);
+  padding: calc(var(--u) * 0.45) calc(var(--u) * 1.75);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(184, 29, 29, 0.42) 0%, rgba(244, 196, 78, 0.16) 100%);
+  border: 1px solid rgba(244, 196, 78, 0.65);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 240, 190, 0.25);
+  font-family: var(--f-disp);
+  font-size: calc(var(--u) * 1.08);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: calc(var(--u) * 1.35);
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+.intro-act.is-visible .intro-badge-top {
+  animation: riseIn 0.68s var(--e) 0.08s forwards;
+}
 
-  .intro-hero-sub {
-    margin-top: calc(var(--u) * 1.15);
-    font-family: var(--f-script);
-    font-style: italic;
-    font-size: calc(var(--u) * 1.62);
-    color: #fff3da;
-    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
-    opacity: 0;
-    transform: translate3d(0, 14px, 0);
-  }
-  .intro-act.is-visible .intro-hero-sub {
-    animation: riseIn 0.72s var(--e) 0.44s forwards;
-  }
+.intro-hero-title {
+  position: relative;
+  font-family: var(--f-disp);
+  font-weight: 700;
+  font-size: calc(var(--u) * 5.75);
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-top: -0.34em;
+  margin-bottom: -0.2em;
+  filter: drop-shadow(0 4px 0 rgba(92, 46, 8, 0.9)) drop-shadow(0 16px 36px rgba(0, 0, 0, 0.85));
+  opacity: 0;
+  transform: scale3d(0.92, 0.92, 1) translate3d(0, 16px, 0);
+}
+.intro-act.is-visible .intro-hero-title {
+  animation: introTitleLock 0.92s var(--e) 0.18s forwards;
+}
+.intro-hero-line {
+  display: block;
+  padding: 0.42em 0.1em 0.26em;
+  background: linear-gradient(110deg, #fffdf4 0%, #ffe699 24%, #f4c44e 44%, #ffffff 50%, #e5a324 58%, #ffe9a8 82%, #fffdf4 100%);
+  background-size: 230% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: introGoldSheen 4.8s ease-in-out infinite;
+}
+.intro-hero-line.is-accent {
+  font-size: 0.84em;
+  letter-spacing: 0.09em;
+  margin-top: -0.44em;
+}
 
-  .intro-pillars-strip {
-    margin-top: calc(var(--u) * 2.1);
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: calc(var(--u) * 1.25);
-    width: min(calc(var(--u) * 68), 100%);
-  }
-  .intro-pillar-chip {
-    display: flex;
-    align-items: center;
-    gap: calc(var(--u) * 0.85);
-    padding: calc(var(--u) * 0.85) calc(var(--u) * 1.2);
-    border-radius: calc(var(--u) * 0.9);
-    background: linear-gradient(155deg, rgba(46, 18, 13, 0.82) 0%, rgba(20, 9, 7, 0.9) 100%);
-    border: 1px solid rgba(244, 196, 78, 0.34);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 240, 196, 0.14);
-    text-align: left;
-    opacity: 0;
-    transform: translate3d(0, 18px, 0);
-  }
-  .intro-act.is-visible .intro-pillar-chip {
-    animation: riseIn 0.65s var(--e) calc(0.58s + var(--pi, 0) * 0.1s) forwards;
-  }
-  .intro-pillar-num {
-    flex: none;
-    width: calc(var(--u) * 2.75);
-    height: calc(var(--u) * 2.75);
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    background: linear-gradient(135deg, #d1231e 0%, #861010 100%);
-    border: 1px solid var(--gold);
-    font-family: var(--f-disp);
-    font-size: calc(var(--u) * 1.15);
-    font-weight: 700;
-    color: var(--gold-bright);
-    box-shadow: 0 4px 14px rgba(184, 29, 29, 0.45);
-  }
-  .intro-pillar-text strong {
-    display: block;
-    font-size: calc(var(--u) * 1.06);
-    font-weight: 700;
-    color: #fff7e6;
-    line-height: 1.25;
-  }
-  .intro-pillar-text span {
-    display: block;
-    font-size: calc(var(--u) * 0.88);
-    color: rgba(255, 231, 174, 0.76);
-    margin-top: 2px;
-  }
+.intro-hero-sub {
+  margin-top: calc(var(--u) * 1.05);
+  font-family: var(--f-script);
+  font-style: italic;
+  font-size: calc(var(--u) * 1.56);
+  color: #fff3da;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+.intro-act.is-visible .intro-hero-sub {
+  animation: riseIn 0.72s var(--e) 0.36s forwards;
+}
 
-  /* Enter CTA Button with Auto-Reveal Progress */
-  .intro-cta-wrap {
-    margin-top: calc(var(--u) * 2.5);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: calc(var(--u) * 0.78);
-    opacity: 0;
-    transform: translate3d(0, 16px, 0);
-  }
-  .intro-act.is-visible .intro-cta-wrap {
-    animation: riseIn 0.72s var(--e) 0.88s forwards;
-  }
-  .intro-enter-btn {
-    position: relative;
-    overflow: hidden;
-    display: inline-flex;
-    align-items: center;
-    gap: calc(var(--u) * 0.9);
-    padding: calc(var(--u) * 1.05) calc(var(--u) * 2.9);
-    border-radius: 999px;
-    border: 1.5px solid var(--gold-bright);
-    background: linear-gradient(135deg, #db2721 0%, #991212 52%, #6d0a0a 100%);
-    color: #fffaf0;
-    font-family: var(--f-disp);
-    font-size: calc(var(--u) * 1.36);
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    cursor: pointer;
-    box-shadow:
-      0 14px 36px rgba(0, 0, 0, 0.65),
-      0 0 32px rgba(244, 196, 78, 0.34),
-      inset 0 1px 0 rgba(255, 244, 210, 0.35);
-    transition: transform 0.32s var(--e), box-shadow 0.32s var(--e), border-color 0.25s ease;
-  }
-  .intro-enter-btn::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(110deg, transparent 20%, rgba(255, 245, 210, 0.34) 50%, transparent 80%);
-    transform: translate3d(-120%, 0, 0);
-    animation: introBtnSheen 2.8s ease-in-out 1.2s infinite;
-  }
-  .intro-enter-btn:hover {
-    transform: translate3d(0, -3px, 0) scale3d(1.03, 1.03, 1);
-    box-shadow:
-      0 18px 42px rgba(0, 0, 0, 0.72),
-      0 0 46px rgba(244, 196, 78, 0.56),
-      inset 0 1px 0 rgba(255, 250, 224, 0.5);
-  }
-  .intro-enter-btn:active {
-    transform: scale3d(0.98, 0.98, 1);
-  }
-  .intro-auto-track {
-    width: calc(var(--u) * 20);
-    height: 2px;
-    border-radius: 999px;
-    background: rgba(244, 196, 78, 0.18);
-    overflow: hidden;
-  }
-  .intro-auto-bar {
-    display: block;
-    height: 100%;
-    width: 0%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #f4c44e, #fff5d0);
-    box-shadow: 0 0 8px rgba(244, 196, 78, 0.7);
-  }
-  .intro-enter-hint {
-    font-size: calc(var(--u) * 0.92);
-    color: rgba(255, 236, 190, 0.68);
-    letter-spacing: 0.04em;
-  }
+.intro-pillars-strip {
+  margin-top: calc(var(--u) * 1.85);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--u) * 1.2);
+  width: min(calc(var(--u) * 68), 100%);
+}
+.intro-pillar-chip {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.82);
+  padding: calc(var(--u) * 0.8) calc(var(--u) * 1.15);
+  border-radius: calc(var(--u) * 0.9);
+  background: linear-gradient(155deg, rgba(46, 18, 13, 0.86) 0%, rgba(20, 9, 7, 0.92) 100%);
+  border: 1px solid rgba(244, 196, 78, 0.38);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 240, 196, 0.14);
+  text-align: left;
+  cursor: pointer;
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: transform 0.28s var(--e), border-color 0.25s ease, box-shadow 0.28s var(--e);
+}
+.intro-pillar-chip:hover {
+  transform: translate3d(0, -3px, 0) !important;
+  border-color: var(--gold);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(244, 196, 78, 0.24);
+}
+.intro-act.is-visible .intro-pillar-chip {
+  animation: riseIn 0.65s var(--e) calc(0.48s + var(--pi, 0) * 0.09s) forwards;
+}
+.intro-pillar-num {
+  flex: none;
+  width: calc(var(--u) * 2.7);
+  height: calc(var(--u) * 2.7);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #d1231e 0%, #861010 100%);
+  border: 1px solid var(--gold);
+  font-family: var(--f-disp);
+  font-size: calc(var(--u) * 1.12);
+  font-weight: 700;
+  color: var(--gold-bright);
+  box-shadow: 0 4px 14px rgba(184, 29, 29, 0.45);
+}
+.intro-pillar-text strong {
+  display: block;
+  font-size: calc(var(--u) * 1.04);
+  font-weight: 700;
+  color: #fff7e6;
+  line-height: 1.25;
+}
+.intro-pillar-text span {
+  display: block;
+  font-size: calc(var(--u) * 0.86);
+  color: rgba(255, 231, 174, 0.78);
+  margin-top: 2px;
+}
 
-  @keyframes introRecPulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.38; transform: scale(0.84); }
-  }
-  @keyframes introFlareSweep {
-    0% { opacity: 0; transform: translate3d(0, -50%, 0) scaleX(0.12); }
-    24% { opacity: 0.95; transform: translate3d(0, -50%, 0) scaleX(1.06); }
-    100% { opacity: 0; transform: translate3d(0, -50%, 0) scaleX(1.22); }
-  }
-  @keyframes introStarDraw {
-    to { stroke-dashoffset: 0; }
-  }
-  @keyframes introStarFill {
-    to { fill: rgba(244, 196, 78, 0.92); stroke: #fff7dc; }
-  }
-  @keyframes introTitleLock {
-    0% { opacity: 0; transform: scale3d(0.9, 0.9, 1) translate3d(0, 18px, 0); }
-    100% { opacity: 1; transform: scale3d(1, 1, 1) translate3d(0, 0, 0); }
-  }
-  @keyframes introGoldSheen {
-    0%, 100% { background-position: 110% 0; }
-    50% { background-position: 0% 0; }
-  }
-  @keyframes introBtnSheen {
-    0% { transform: translate3d(-120%, 0, 0); }
-    42%, 100% { transform: translate3d(130%, 0, 0); }
-  }
-  @keyframes introSeamFlash {
-    0% { opacity: 0; transform: scaleX(0.6); }
-    25% { opacity: 1; transform: scaleX(2.4); }
-    100% { opacity: 0; transform: scaleX(14); }
-  }
+.intro-cta-wrap {
+  margin-top: calc(var(--u) * 2.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 0.72);
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+.intro-act.is-visible .intro-cta-wrap {
+  animation: riseIn 0.72s var(--e) 0.74s forwards;
+}
+.intro-enter-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.88);
+  padding: calc(var(--u) * 0.98) calc(var(--u) * 2.75);
+  border-radius: 999px;
+  border: 1.5px solid var(--gold-bright);
+  background: linear-gradient(135deg, #db2721 0%, #991212 52%, #6d0a0a 100%);
+  color: #fffaf0;
+  font-family: var(--f-disp);
+  font-size: calc(var(--u) * 1.32);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.65),
+    0 0 32px rgba(244, 196, 78, 0.34),
+    inset 0 1px 0 rgba(255, 244, 210, 0.35);
+  transition: transform 0.32s var(--e), box-shadow 0.32s var(--e), border-color 0.25s ease;
+}
+.intro-enter-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 245, 210, 0.34) 50%, transparent 80%);
+  transform: translate3d(-120%, 0, 0);
+  animation: introBtnSheen 2.8s ease-in-out 1.2s infinite;
+}
+.intro-enter-btn:hover {
+  transform: translate3d(0, -3px, 0) scale3d(1.03, 1.03, 1);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.72),
+    0 0 46px rgba(244, 196, 78, 0.56),
+    inset 0 1px 0 rgba(255, 250, 224, 0.5);
+}
+.intro-auto-track {
+  width: calc(var(--u) * 20);
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(244, 196, 78, 0.18);
+  overflow: hidden;
+}
+.intro-auto-bar {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f4c44e, #fff5d0);
+  box-shadow: 0 0 8px rgba(244, 196, 78, 0.7);
+}
+.intro-enter-hint {
+  font-size: calc(var(--u) * 0.9);
+  color: rgba(255, 236, 190, 0.72);
+  letter-spacing: 0.04em;
+}
+
+@keyframes introRecPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.38; transform: scale(0.84); }
+}
+@keyframes introFlareSweep {
+  0% { opacity: 0; transform: translate3d(0, -50%, 0) scaleX(0.12); }
+  24% { opacity: 0.95; transform: translate3d(0, -50%, 0) scaleX(1.06); }
+  100% { opacity: 0; transform: translate3d(0, -50%, 0) scaleX(1.22); }
+}
+@keyframes introTitleLock {
+  0% { opacity: 0; transform: scale3d(0.9, 0.9, 1) translate3d(0, 18px, 0); }
+  100% { opacity: 1; transform: scale3d(1, 1, 1) translate3d(0, 0, 0); }
+}
+@keyframes introGoldSheen {
+  0%, 100% { background-position: 110% 0; }
+  50% { background-position: 0% 0; }
+}
+@keyframes introBtnSheen {
+  0% { transform: translate3d(-120%, 0, 0); }
+  42%, 100% { transform: translate3d(130%, 0, 0); }
+}
+@keyframes introSeamFlash {
+  0% { opacity: 0; transform: scaleX(0.6); }
+  25% { opacity: 1; transform: scaleX(2.4); }
+  100% { opacity: 0; transform: scaleX(14); }
 }
 
 @media (max-width: 900px), (max-height: 600px) {
-  #pc-intro,
-  #btn-intro {
-    display: none !important;
+  #pc-intro {
+    position: fixed;
+    inset: 0;
+  }
+  #intro-film {
+    object-fit: contain;
+  }
+  .intro-timeline {
+    display: none;
+  }
+  .intro-stage-content {
+    inset: 46px 0 56px 0;
+  }
+  .intro-act {
+    padding: 0 16px;
+  }
+  .intro-badge-top {
+    font-size: 10px;
+    padding: 4px 10px;
+    margin-bottom: 8px;
+    letter-spacing: 0.14em;
+  }
+  .intro-hero-title {
+    font-size: clamp(22px, 5.2vw, 34px);
+  }
+  .intro-hero-sub {
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  .intro-pillars-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    width: min(680px, 94vw);
+    max-width: none;
+    margin-top: 12px;
+  }
+  .intro-pillar-chip {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .intro-pillar-num {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+  .intro-pillar-text strong {
+    font-size: 12px;
+  }
+  .intro-pillar-text span {
+    font-size: 11px;
+  }
+  .intro-cta-wrap {
+    margin-top: 12px;
+    gap: 6px;
+  }
+  .intro-enter-btn {
+    padding: 9px 22px;
+    font-size: 13px;
+  }
+  .intro-enter-hint {
+    font-size: 11px;
+  }
+  .gate-eyebrow {
+    margin-bottom: 10px;
+  }
+  .gate-prompt {
+    margin-top: 10px;
+  }
+}
+@media (max-width: 559px) and (min-height: 481px) {
+  .intro-pillars-strip {
+    grid-template-columns: 1fr;
+    max-width: 340px;
+  }
+}
+@media (max-height: 480px) {
+  .intro-star-trigger {
+    width: 38vh;
+    height: 38vh;
+  }
+  .intro-hero-sub {
+    display: none;
+  }
+  .intro-badge-top {
+    display: none;
+  }
+  .intro-stage-content {
+    inset: 64px 0 50px 0;
+  }
+  .intro-pillars-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 96vw;
+    max-width: none;
+  }
+  .intro-hero-title {
+    font-size: 20px;
+  }
+  .intro-pillars-strip {
+    margin-top: 8px;
+    gap: 6px;
+  }
+  .intro-pillar-chip {
+    padding: 6px 10px;
+  }
+  .intro-pillar-num {
+    width: 26px;
+    height: 26px;
+  }
+  .intro-cta-wrap {
+    margin-top: 8px;
+  }
+}
+@media (max-width: 559px) {
+  .intro-meta {
+    font-size: 9px;
+    letter-spacing: 0.08em;
   }
 }
 </style>
@@ -4788,7 +5057,7 @@ body.presenting #step-hint { opacity: 0 !important; }
         <button class="hud-btn star-active" id="btn-stars" type="button" title="Bật/Tắt hiệu ứng ngôi sao lấp lánh (Phím N)"></button>
         <button class="hud-btn" id="btn-fireworks" type="button" title="Bật/Tắt pháo hoa chào mừng (Phím H)"></button>
         <button class="hud-btn" id="btn-trans" type="button" title="Đổi hiệu ứng chuyển slide siêu mượt (Phím T)"></button>
-        <button class="hud-btn" id="btn-intro" type="button" title="Phát lại Intro mở màn PC (Phím I)"></button>
+        <button class="hud-btn" id="btn-intro" type="button" title="Phát lại phim Intro mở màn (Phím I)"></button>
         <span class="hud-sep" aria-hidden="true"></span>
         <button class="hud-btn" id="btn-overview" type="button" title="Mục lục 18 trang (Phím G)"></button>
         <button class="hud-btn" id="btn-quiz" type="button" title="Trắc nghiệm củng cố (Phím Q)"></button>
@@ -4817,13 +5086,16 @@ body.presenting #step-hint { opacity: 0 !important; }
       <div class="ov-sections-wrap" id="ov-sections-wrap"></div>
     </div>
 
-    <!-- PC-Only Cinematic Opening Intro Overlay -->
-    <div id="pc-intro" data-act="0" role="dialog" aria-modal="true" aria-label="Intro mở màn thuyết trình Lịch Sử 12">
-      <!-- ACT 0: Pure Black Star Gate -->
+    <!-- Cinematic Real-Photo Documentary Intro Overlay -->
+    <div id="pc-intro" data-act="0" role="dialog" aria-modal="true" aria-label="Phim tư liệu mở màn thuyết trình Lịch Sử 12">
+      <!-- ACT 0: Atmospheric Archival Star Gate -->
       <div id="intro-star-gate">
+        <img class="gate-bg-photo" src="assets/img/palaceHero.jpg" alt="" onerror="this.style.display='none'">
+        <div class="gate-bg-scrim" aria-hidden="true"></div>
         <div class="gate-starfield" aria-hidden="true"></div>
         <div class="gate-nova-flash" aria-hidden="true"></div>
-        <button type="button" class="intro-star-trigger" id="intro-star-trigger" aria-label="Nhấn vào ngôi sao để bắt đầu intro mở màn">
+        <div class="gate-eyebrow" aria-hidden="true">Phim Tư Liệu Mở Màn · Lịch Sử 12 · Bài 8 (Mục 3)</div>
+        <button type="button" class="intro-star-trigger" id="intro-star-trigger" aria-label="Nhấn vào ngôi sao vàng để phát phim tư liệu mở màn">
           <span class="gate-aura" aria-hidden="true"></span>
           <span class="gate-ripple" aria-hidden="true"></span>
           <span class="gate-ripple r2" aria-hidden="true"></span>
@@ -4842,11 +5114,11 @@ body.presenting #step-hint { opacity: 0 !important; }
           </svg>
         </button>
         <div class="gate-prompt" aria-hidden="true">
-          <div class="gate-prompt-main">Nhấn vào ngôi sao</div>
-          <div class="gate-prompt-sub">để khai màn bài thuyết trình Lịch Sử 12 · Nhóm 7</div>
+          <div class="gate-prompt-main">Nhấn vào ngôi sao vàng</div>
+          <div class="gate-prompt-sub">thưởng thức phim tư liệu ảnh thật (1954 – 1975) &amp; khai màn bài thuyết trình Nhóm 7</div>
         </div>
-        <button type="button" class="intro-ctrl-btn gate-skip-btn" id="intro-gate-skip" title="Bỏ qua phần mở màn">
-          <span>Bỏ qua</span>
+        <button type="button" class="intro-ctrl-btn gate-skip-btn" id="intro-gate-skip" title="Vào thẳng bài thuyết trình">
+          <span>Vào bài ngay</span>
           <kbd>Esc</kbd>
         </button>
       </div>
@@ -4856,7 +5128,25 @@ body.presenting #step-hint { opacity: 0 !important; }
       <div class="intro-curtain intro-curtain-r" aria-hidden="true"></div>
       <div class="intro-seam-flash" aria-hidden="true"></div>
 
-      <!-- 3D Perspective Bronze Drum Dial -->
+      <!-- ACT 1: Real-Photo & Archival Documentary Film Stage (intro.mp4) -->
+      <div class="intro-film-stage" id="intro-film-stage">
+        <video id="intro-film" src="intro.mp4" poster="preview.jpg" playsinline preload="metadata" aria-label="Phim tư liệu mở màn 21 năm kháng chiến chống Mỹ, cứu nước"></video>
+        <div id="intro-fallback-reel" aria-hidden="true">
+          <img class="fb-slide-img" id="fb-slide-img" src="assets/img/dienBien1954.jpg" alt="">
+          <div class="fb-scrim"></div>
+          <div class="fb-caption-box">
+            <div class="fb-year" id="fb-year">1954</div>
+            <div class="fb-date" id="fb-date">07 · 05 · 1954 — ĐIỆN BIÊN PHỦ</div>
+            <div class="fb-text" id="fb-text">Chiến thắng “lừng lẫy năm châu, chấn động địa cầu”</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACT 2 Backdrop: Real Archival Palace Photo + 3D Đông Sơn Bronze Drum -->
+      <div class="intro-lockup-bg" aria-hidden="true">
+        <img class="intro-lockup-photo" src="assets/img/palaceHero.jpg" alt="" onerror="this.style.display='none'">
+        <div class="intro-lockup-scrim"></div>
+      </div>
       <div class="intro-drum-viewport" aria-hidden="true">
         <div class="intro-drum-3d" id="intro-drum-3d">
           <div class="intro-drum-glow"></div>
@@ -4871,7 +5161,7 @@ body.presenting #step-hint { opacity: 0 !important; }
       <div class="intro-vignette" aria-hidden="true"></div>
       <div class="intro-flare" id="intro-flare" aria-hidden="true"></div>
 
-      <!-- Top Cinema Matte Bar -->
+      <!-- Top Cinema Matte Bar (Visible on ACT 2 Title Lockup) -->
       <div class="intro-bar intro-bar-top">
         <div class="intro-meta">
           <span class="intro-rec-dot" aria-hidden="true"></span>
@@ -4882,35 +5172,9 @@ body.presenting #step-hint { opacity: 0 !important; }
         </div>
       </div>
 
-      <!-- Choreographed 3-Act Cinema Stage -->
+      <!-- ACT 2: Monumental Title Lockup & Enter CTA -->
       <div class="intro-stage-content">
-        <!-- ACT 1: Historical Chronometer 1954 -> 1975 -->
-        <div class="intro-act" id="intro-act-1">
-          <div class="intro-act1-kicker">21 Năm Kháng Chiến Chống Mỹ, Cứu Nước</div>
-          <div class="intro-year-wrap">
-            <div class="intro-year" id="intro-year">1954</div>
-          </div>
-          <div class="intro-milestone-box">
-            <div class="intro-milestone-date" id="intro-milestone-date">07 · 05 · 1954</div>
-            <div class="intro-milestone-label" id="intro-milestone-label">Chiến thắng Điện Biên Phủ — Mở đầu chặng đường lịch sử mới</div>
-          </div>
-        </div>
-
-        <!-- ACT 2: Self-Drawing Golden Star & Epigraph -->
         <div class="intro-act" id="intro-act-2">
-          <div class="intro-star-emblem" aria-hidden="true">
-            <div class="intro-star-ring"></div>
-            <svg class="intro-star-svg" viewBox="0 0 100 100">
-              <polygon class="intro-star-path" points="50,6 62.6,35.6 94.6,38.4 70.2,59.4 77.6,90.6 50,74 22.4,90.6 29.8,59.4 5.4,38.4 37.4,35.6"/>
-            </svg>
-          </div>
-          <blockquote class="intro-quote">“Không có gì quý hơn độc lập, tự do”</blockquote>
-          <div class="intro-quote-rule" id="intro-quote-rule" aria-hidden="true"></div>
-          <div class="intro-quote-author">— Chủ tịch Hồ Chí Minh —</div>
-        </div>
-
-        <!-- ACT 3: Monumental Title Lockup & Enter CTA -->
-        <div class="intro-act" id="intro-act-3">
           <div class="intro-badge-top">
             <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12,2.4 14.9,8.7 21.8,9.5 16.6,14.2 18,21 12,17.5 6,21 7.4,14.2 2.2,9.5 9.1,8.7"/></svg>
             <span>Lịch Sử 12 · Bài 8 · Mục 3 · Nhóm 7</span>
@@ -4922,27 +5186,27 @@ body.presenting #step-hint { opacity: 0 !important; }
           </h1>
           <p class="intro-hero-sub">Cuộc kháng chiến chống Mỹ, cứu nước (1954 – 1975) · Hào khí Đại thắng mùa Xuân</p>
           <div class="intro-pillars-strip">
-            <div class="intro-pillar-chip" style="--pi:0">
+            <button type="button" class="intro-pillar-chip" data-intro-goto="5" style="--pi:0">
               <span class="intro-pillar-num">I</span>
               <div class="intro-pillar-text">
                 <strong>Nguyên nhân thắng lợi</strong>
                 <span>Chủ quan &amp; Khách quan</span>
               </div>
-            </div>
-            <div class="intro-pillar-chip" style="--pi:1">
+            </button>
+            <button type="button" class="intro-pillar-chip" data-intro-goto="10" style="--pi:1">
               <span class="intro-pillar-num">II</span>
               <div class="intro-pillar-text">
                 <strong>Ý nghĩa lịch sử</strong>
                 <span>Dân tộc &amp; Thời đại</span>
               </div>
-            </div>
-            <div class="intro-pillar-chip" style="--pi:2">
+            </button>
+            <button type="button" class="intro-pillar-chip" data-intro-goto="16" style="--pi:2">
               <span class="intro-pillar-num">III</span>
               <div class="intro-pillar-text">
                 <strong>Bài học kinh nghiệm</strong>
                 <span>Giá trị hôm nay</span>
               </div>
-            </div>
+            </button>
           </div>
           <div class="intro-cta-wrap">
             <button class="intro-enter-btn" id="intro-enter-btn" type="button">
@@ -4950,33 +5214,48 @@ body.presenting #step-hint { opacity: 0 !important; }
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
             </button>
             <div class="intro-auto-track" aria-hidden="true"><span class="intro-auto-bar" id="intro-auto-bar"></span></div>
-            <div class="intro-enter-hint">Nhấn <strong>Space</strong> / <strong>Enter</strong> để vào ngay · Tự động mở màn sau vài giây</div>
+            <div class="intro-enter-hint">Nhấn <strong>Space</strong> / <strong>Enter</strong> để vào ngay · Tự động vén màn sau vài giây</div>
           </div>
         </div>
       </div>
 
-      <!-- Bottom Cinema Matte Bar & Interactive Timeline -->
+      <!-- Bottom Cinema Dock & Interactive Historical Chapter Scrubber -->
       <div class="intro-bar intro-bar-bot">
-        <div class="intro-tl-track" aria-hidden="true">
+        <div class="intro-tl-track" id="intro-tl-track" title="Nhấn để tua phim mở màn">
           <div class="intro-tl-fill" id="intro-tl-fill"></div>
         </div>
-        <div class="intro-timeline" role="tablist" aria-label="Các chương của phần mở màn">
-          <button type="button" class="intro-tl-step is-now" data-intro-act="1">
-            <span class="tl-dot"></span><span>01 · Dòng sử 1954–1975</span>
+        <div class="intro-dock-left">
+          <button type="button" class="intro-ctrl-btn" id="intro-play-btn" title="Tạm dừng / Phát tiếp (Phím K)">
+            <span id="intro-play-label">⏸ Đang phát</span>
           </button>
-          <button type="button" class="intro-tl-step" data-intro-act="2">
-            <span class="tl-dot"></span><span>02 · Chân lý độc lập</span>
+          <span class="intro-timecode" id="intro-timecode">00:00 / 01:02</span>
+        </div>
+        <div class="intro-timeline" role="tablist" aria-label="Các dấu mốc trong phim tư liệu mở màn">
+          <button type="button" class="intro-tl-step is-now" data-seek="0">
+            <span class="tl-dot"></span><span>1954 · Điện Biên</span>
           </button>
-          <button type="button" class="intro-tl-step" data-intro-act="3">
-            <span class="tl-dot"></span><span>03 · Khải hoàn mở màn</span>
+          <button type="button" class="intro-tl-step" data-seek="16.4">
+            <span class="tl-dot"></span><span>Chân lý Bác Hồ</span>
+          </button>
+          <button type="button" class="intro-tl-step" data-seek="21.0">
+            <span class="tl-dot"></span><span>Trường Sơn &amp; 1968</span>
+          </button>
+          <button type="button" class="intro-tl-step" data-seek="32.6">
+            <span class="tl-dot"></span><span>1972 – 1973 · Paris</span>
+          </button>
+          <button type="button" class="intro-tl-step" data-seek="39.4">
+            <span class="tl-dot"></span><span>30/4/1975 · Toàn thắng</span>
           </button>
         </div>
         <div class="intro-bar-actions">
-          <button type="button" class="intro-ctrl-btn" id="intro-sound-btn" title="Bật/Tắt âm thanh trống đồng mô phỏng">
-            <span id="intro-sound-label">Âm thanh: Tắt</span>
+          <button type="button" class="intro-ctrl-btn sound-on" id="intro-sound-btn" title="Bật/Tắt âm thanh (Phím M)">
+            <span id="intro-sound-label">🔊 Âm thanh</span>
           </button>
-          <button type="button" class="intro-ctrl-btn" id="intro-skip-btn" title="Bỏ qua phần mở màn">
-            <span>Bỏ qua</span>
+          <button type="button" class="intro-ctrl-btn accent" id="intro-to-lockup-btn" title="Chuyển tới màn Khải hoàn (Phím →)">
+            <span>Khải hoàn ❯</span>
+          </button>
+          <button type="button" class="intro-ctrl-btn" id="intro-skip-btn" title="Vào thẳng bài thuyết trình">
+            <span>Vào bài</span>
             <kbd>Esc</kbd>
           </button>
         </div>
@@ -5006,79 +5285,137 @@ body.presenting #step-hint { opacity: 0 !important; }
    ===================================================================== */
 const ARCHIVE_PHOTOS = {
   palaceHero: {
-    url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Reunification_Palace,_Ho_Chi_Minh_City,_Vietnam.jpg?width=1280',
+    url: 'assets/img/palaceHero.jpg',
+    remoteUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Reunification_Palace,_Ho_Chi_Minh_City,_Vietnam.jpg?width=1280',
+    pos: 'center 52%',
     caption: 'Hội trường Thống Nhất (Dinh Độc Lập) — Biểu tượng lịch sử của Đại thắng mùa Xuân ngày 30/4/1975.',
     fallback: 'overviewBanner'
   },
   tank843: {
-    url: 'https://commons.wikimedia.org/wiki/Special:FilePath/843_T-54B_tank_-_one_of_two_that_breached_the_Independence_Palace_30th_April_1975.jpg?width=960',
+    url: 'assets/img/tank843.jpg',
+    remoteUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/843_T-54B_tank_-_one_of_two_that_breached_the_Independence_Palace_30th_April_1975.jpg?width=960',
+    pos: 'center 48%',
     caption: 'Xe tăng T-54B số hiệu 843 tiến vào Dinh Độc Lập trưa ngày 30/4/1975, giải phóng hoàn toàn miền Nam.',
     fallback: 'overviewBanner'
   },
   hoChiMinh: {
-    url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ho_Chi_Minh_-_1946_Portrait.jpg?width=960',
+    url: 'assets/img/hoChiMinh.jpg',
+    remoteUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ho_Chi_Minh_-_1946_Portrait.jpg?width=960',
+    pos: 'center 22%',
     caption: 'Chủ tịch Hồ Chí Minh — Người sáng lập, rèn luyện Đảng ta và vạch ra đường lối kháng chiến độc lập, tự chủ, sáng tạo.',
     fallback: 'overviewBanner'
   },
   pavnTroops: {
-    url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pavnbattle.jpg?width=960',
+    url: 'assets/img/pavnTroops.jpg',
+    remoteUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pavnbattle.jpg?width=960',
+    pos: 'center 28%',
     caption: 'Quân và dân Việt Nam anh dũng chiến đấu trên chiến trường, phát huy cao độ sức mạnh đại đoàn kết toàn dân tộc.',
     fallback: 'indochinaArt'
   },
   truongSonSupply: {
-    url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ho_chi_minh_trail.jpg?width=960',
+    url: 'assets/img/truongSonSupply.jpg',
+    remoteUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ho_chi_minh_trail.jpg?width=960',
+    pos: 'center 45%',
     caption: 'Đoàn vận tải chi viện sức người, sức của từ hậu phương lớn miền Bắc vượt Trường Sơn vào tiền tuyến miền Nam.',
     fallback: 'indochinaArt'
   },
   indochinaTrail: {
-    url: 'https://commons.wikimedia.org/wiki/Special:FilePath/HoChiMinhTrial001.jpg?width=960',
+    url: 'assets/img/indochinaTrail.jpg',
+    remoteUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/HoChiMinhTrial001.jpg?width=960',
+    pos: 'center 38%',
     caption: 'Tình đoàn kết chiến đấu đặc biệt giữa nhân dân ba nước Việt Nam – Lào – Campuchia trên dãy Trường Sơn.',
     fallback: 'indochinaArt'
   },
   sovietSam2: {
-    url: 'https://commons.wikimedia.org/wiki/Special:FilePath/SAM-2_Guideline_missile.jpg?width=960',
-    caption: 'Tên lửa SAM-2 do Liên Xô viện trợ, góp phần cùng quân dân ta làm nên chiến thắng lịch sử.',
+    url: 'assets/img/sovietSam2.jpg',
+    remoteUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/SAM-2_Guideline_missile.jpg?width=960',
+    pos: 'center 48%',
+    caption: 'Tên lửa phòng không SAM-2 do Liên Xô viện trợ, góp phần cùng quân dân ta làm nên chiến thắng lịch sử.',
     fallback: 'intlSupportArt'
   },
   pentagonProtest: {
-    url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vietnam_War_protestors_at_the_March_on_the_Pentagon.jpg?width=960',
+    url: 'assets/img/pentagonProtest.jpg',
+    remoteUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vietnam_War_protestors_at_the_March_on_the_Pentagon.jpg?width=960',
+    pos: 'center 42%',
     caption: 'Hàng vạn người dân Mỹ tuần hành trước Lầu Năm Góc phản đối chiến tranh xâm lược Việt Nam (21/10/1967).',
     fallback: 'antiWarArt'
   },
   parisAccords: {
-    url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vietnam_peace_agreement_signing.jpg?width=960',
+    url: 'assets/img/parisAccords.jpg',
+    remoteUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vietnam_peace_agreement_signing.jpg?width=960',
+    pos: 'center 38%',
     caption: 'Lễ ký kết Hiệp định Paris về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam (27/1/1973) — thắng lợi đỉnh cao trên mặt trận ngoại giao.',
     fallback: 'intlSupportArt'
   },
   dienBien1954: {
-    url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Victory_in_Battle_of_Dien_Bien_Phu.jpg?width=960',
+    url: 'assets/img/dienBien1954.jpg',
+    remoteUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Victory_in_Battle_of_Dien_Bien_Phu.jpg?width=960',
+    pos: 'center 36%',
     caption: 'Chiến thắng Điện Biên Phủ (1954) — mốc son bản lề trong hành trình 30 năm chiến tranh giải phóng dân tộc (1945–1975).',
     fallback: 'overviewBanner'
   },
   palaceVictory: {
-    url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Independence_Palace_(9982362375).jpg?width=960',
+    url: 'assets/img/palaceVictory.jpg',
+    remoteUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Independence_Palace_(9982362375).jpg?width=960',
+    pos: 'center 48%',
     caption: 'Toàn cảnh Dinh Độc Lập — nơi đánh dấu sự sụp đổ hoàn toàn của chủ nghĩa thực dân mới của Mỹ tại Việt Nam.',
     fallback: 'overviewBanner'
   },
   hanoiApril30: {
-    url: 'https://commons.wikimedia.org/wiki/Special:FilePath/April_30_Sign_Hanoi.JPG?width=960',
+    url: 'assets/img/hanoiApril30.jpg',
+    remoteUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/April_30_Sign_Hanoi.JPG?width=960',
+    pos: 'center 32%',
     caption: 'Biểu trưng kỷ niệm Đại thắng mùa Xuân 30/4/1975 tại Thủ đô Hà Nội — non sông thu về một mối.',
     fallback: 'overviewBanner'
   },
   flagsPortrait: {
-    url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Public_Building_with_Flags_and_Ho_Chi_Minh_Portrait_-_Dien_Bien_Phu_-_Vietnam_(48159136271).jpg?width=960',
-    caption: 'Cờ Tổ quốc tung bay trên đất nước hòa bình, độc lập, thống nhất và đi lên chủ nghĩa xã hội.',
+    url: 'assets/img/flagsPortrait.jpg',
+    remoteUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Public_Building_with_Flags_and_Ho_Chi_Minh_Portrait_-_Dien_Bien_Phu_-_Vietnam_(48159136271).jpg?width=960',
+    pos: 'center 78%',
+    caption: 'Cờ Tổ quốc và chân dung Chủ tịch Hồ Chí Minh trên đất nước hòa bình, độc lập, thống nhất và đi lên chủ nghĩa xã hội.',
     fallback: 'overviewBanner'
   },
   trailMap: {
-    url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ho_Chi_Minh_Trail_network_map.jpg?width=960',
+    url: 'assets/img/trailMap.jpg',
+    remoteUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ho_Chi_Minh_Trail_network_map.jpg?width=960',
+    pos: 'center 45%',
     caption: 'Sơ đồ mạng lưới tuyến đường chiến lược Đông Dương — minh chứng cho sức mạnh liên minh chiến đấu ba nước.',
     fallback: 'indochinaArt'
   },
   bostonProtest: {
-    url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Boston_1970_protest_against_the_Vietnam_War.jpg?width=960',
+    url: 'assets/img/bostonProtest.jpg',
+    remoteUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Boston_1970_protest_against_the_Vietnam_War.jpg?width=960',
+    pos: 'center 42%',
     caption: 'Làn sóng biểu tình phản chiến lan rộng tại Boston (1970), tạo nên “hội chứng Việt Nam” sâu sắc trong lòng nước Mỹ.',
     fallback: 'antiWarArt'
+  },
+  geneva1954: {
+    url: 'assets/img/geneva1954.jpg',
+    remoteUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/1954_Geneva_Conference.jpg?width=960',
+    pos: 'center 44%',
+    caption: 'Toàn cảnh Hội nghị Giơ-ne-vơ về Đông Dương (7/1954) — ghi nhận các quyền dân tộc cơ bản của Việt Nam, Lào, Campuchia.',
+    fallback: 'intlSupportArt'
+  },
+  hanoiB52: {
+    url: 'assets/img/hanoiB52.jpg',
+    remoteUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%92%D0%A1_%D1%83_%D0%BE%D0%B1%D0%BB%D0%BE%D0%BC%D0%BA%D0%BE%D0%B2_%D1%81%D0%B1%D0%B8%D1%82%D0%BE%D0%B3%D0%BE_%D0%91-52_%D0%B2_%D0%BE%D0%BA%D1%80%D0%B5%D1%81%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8F%D1%85_%D0%A5%D0%B0%D0%BD%D0%BE%D1%8F_23.12.1972_(1).jpg?width=960',
+    pos: 'center 46%',
+    caption: 'Xác pháo đài bay B-52 Mỹ bị bắn rơi tại Hà Nội tháng 12/1972 — biểu tượng chiến thắng “Điện Biên Phủ trên không”.',
+    fallback: 'overviewBanner'
+  },
+  tet1968: {
+    url: 'assets/img/tet1968.jpg',
+    remoteUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/US_Embassy,_Saigon,_January_1968.jpg?width=960',
+    pos: 'center 48%',
+    caption: 'Tổng tiến công và nổi dậy Xuân Mậu Thân 1968 — bước ngoặt buộc Mỹ phải xuống thang chiến tranh và ngồi vào bàn đàm phán.',
+    fallback: 'overviewBanner'
+  },
+  dbpBridge: {
+    url: 'assets/img/dbpBridge.jpg',
+    remoteUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Contemporary_Photo_of_Vietnminh_Storming_across_Muong_Thanh_Bridge_(1954)_-_Dien_Bien_Phu_Victory_Museum_-_Dien_Bien_Phu_-_Vietnam_(48159225792).jpg?width=960',
+    pos: 'center 46%',
+    caption: 'Bộ đội Việt Nam tiến công dũng mãnh qua cầu Mường Thanh tại Điện Biên Phủ (5/1954).',
+    fallback: 'overviewBanner'
   }
 };
 
@@ -5308,6 +5645,7 @@ const SLIDES_DATA = [
     id: 'sec-1',
     layout: 'A_SECTION',
     theme: 'section',
+    bgPhoto: 'pavnTroops',
     part: 'Phần I · Nguyên nhân',
     name: 'Dẫn nhập Phần I',
     watermark: 'I',
@@ -5364,7 +5702,7 @@ const SLIDES_DATA = [
     pillars: [
       {
         num: '01',
-        photo: 'hoChiMinh',
+        photo: 'dbpBridge',
         title: 'Đường lối lãnh đạo đúng đắn',
         tagline: '“Chính trị đúng đắn là nguồn gốc mọi thắng lợi”',
         desc: 'Đảng kết hợp chặt chẽ đấu tranh quân sự, chính trị, ngoại giao; linh hoạt chuyển hướng chiến lược qua từng giai đoạn.',
@@ -5452,6 +5790,7 @@ const SLIDES_DATA = [
     id: 'sec-2',
     layout: 'A_SECTION',
     theme: 'section',
+    bgPhoto: 'tank843',
     part: 'Phần II · Ý nghĩa',
     name: 'Dẫn nhập Phần II',
     watermark: 'II',
@@ -5527,8 +5866,15 @@ const SLIDES_DATA = [
     theme: 'dark',
     part: 'Phần II · Tư liệu phim',
     name: 'Tư liệu Đại thắng 30/4',
-    poster: 'palaceHero',
+    poster: 'tank843',
+    posterUrl: 'assets/img/tank843.jpg',
     videoSrc: 'video.mp4',
+    chapters: [
+      { time: 2, code: '0:02', label: 'Điện Biên & Giơ-ne-vơ' },
+      { time: 45, code: '0:45', label: 'Mậu Thân 1968' },
+      { time: 73, code: '1:13', label: 'Tiến về Sài Gòn' },
+      { time: 83, code: '1:23', label: 'Vào Dinh Độc Lập' }
+    ],
     caption: 'Những thước phim tư liệu lịch sử về Chiến dịch Hồ Chí Minh và thời khắc non sông thống nhất ngày 30/4/1975.',
     kicker: 'Tư liệu lịch sử trực quan',
     headline: ['Khoảnh khắc lịch sử', 'trưa ngày 30/4/1975'],
@@ -5627,21 +5973,25 @@ const SLIDES_DATA = [
     lessons: [
       {
         num: '01',
+        tag: 'Định hướng chiến lược',
         title: 'Giương cao ngọn cờ độc lập dân tộc và chủ nghĩa xã hội',
         desc: 'Kết hợp hài hòa nhiệm vụ cách mạng ở hai miền nhằm huy động tối đa sức mạnh của cả nước.'
       },
       {
         num: '02',
+        tag: 'Thế trận lòng dân',
         title: 'Phát huy sức mạnh đại đoàn kết toàn dân tộc',
         desc: 'Tin dân, dựa vào dân, xây dựng thế trận chiến tranh nhân dân vững chắc trên mọi mặt trận.'
       },
       {
         num: '03',
+        tag: 'Nội lực & Thời đại',
         title: 'Kết hợp sức mạnh dân tộc với sức mạnh thời đại',
         desc: 'Tranh thủ sự đồng tình, ủng hộ quốc tế trên cơ sở giữ vững đường lối độc lập, tự chủ.'
       },
       {
         num: '04',
+        tag: 'Nhân tố hàng đầu',
         title: 'Xây dựng Đảng vững mạnh về chính trị, tư tưởng và tổ chức',
         desc: 'Nâng cao năng lực lãnh đạo, nhạy bén nắm bắt thời cơ, kiên quyết và sáng tạo trong chỉ đạo chiến lược.'
       }
@@ -5662,13 +6012,13 @@ const SLIDES_DATA = [
     mosaic: [
       { photo: 'tank843', label: 'Xe tăng 843 tiến vào Dinh Độc Lập' },
       { photo: 'hoChiMinh', label: 'Chủ tịch Hồ Chí Minh' },
+      { photo: 'hanoiB52', label: 'Chiến thắng B-52 Hà Nội (1972)' },
       { photo: 'parisAccords', label: 'Ký Hiệp định Paris (1973)' },
-      { photo: 'truongSonSupply', label: 'Đường Trường Sơn huyền thoại' },
       { photo: 'pavnTroops', label: 'Chiến sĩ Quân giải phóng' },
       { photo: 'indochinaTrail', label: 'Đoàn kết ba nước Đông Dương' },
-      { photo: 'sovietSam2', label: 'Viện trợ quốc tế XHCN' },
+      { photo: 'sovietSam2', label: 'Tên lửa SAM-2 viện trợ XHCN' },
       { photo: 'pentagonProtest', label: 'Nhân dân Mỹ phản chiến' },
-      { photo: 'hanoiApril30', label: 'Kỷ niệm 30/4 tại Hà Nội' }
+      { photo: 'palaceHero', label: 'Hội trường Thống Nhất 30/4' }
     ]
   }
 ];
@@ -5686,18 +6036,40 @@ const QUIZ_DATA = [
     explain: 'Chính xác! Sự lãnh đạo sáng suốt của Đảng đứng đầu là Chủ tịch Hồ Chí Minh với đường lối độc lập, tự chủ, đúng đắn, sáng tạo là nhân tố chủ quan quyết định hàng đầu.'
   },
   {
-    q: 'Câu 2: Thắng lợi của cuộc kháng chiến chống Mỹ, cứu nước (1954 – 1975) đã mở ra kỷ nguyên mới nào cho lịch sử dân tộc Việt Nam?',
+    q: 'Câu 2: Địa phương nào giữ vai trò là “hậu phương lớn” chi viện sức người, sức của quyết định cho tiền tuyến lớn miền Nam trong suốt cuộc kháng chiến chống Mỹ?',
     options: [
-      'A. Kỷ nguyên độc lập, thống nhất, đi lên chủ nghĩa xã hội.',
-      'B. Kỷ nguyên công nghiệp hóa, hiện đại hóa đất nước.',
-      'C. Kỷ nguyên hội nhập kinh tế quốc tế sâu rộng.',
+      'A. Hậu phương lớn miền Bắc xã hội chủ nghĩa.',
+      'B. Các vùng căn cứ địa tại đồng bằng Nam Bộ.',
+      'C. Các đô thị lớn ở miền Trung Việt Nam.',
+      'D. Tuyến phòng thủ dọc vĩ tuyến 17.'
+    ],
+    correct: 0,
+    explain: 'Chính xác! Miền Bắc XHCN vừa chiến đấu chống chiến tranh phá hoại, vừa hoàn thành xuất sắc nghĩa vụ hậu phương lớn “thóc không thiếu một cân, quân không thiếu một người”.'
+  },
+  {
+    q: 'Câu 3: Mối quan hệ giữa nguyên nhân chủ quan và nguyên nhân khách quan trong thắng lợi của cuộc kháng chiến chống Mỹ (1954 – 1975) được xác định như thế nào?',
+    options: [
+      'A. Nguyên nhân khách quan giữ vai trò quyết định trực tiếp đến thắng lợi.',
+      'B. Hai nhóm nguyên nhân có vai trò ngang nhau, tách rời độc lập.',
+      'C. Nguyên nhân chủ quan giữ vai trò quyết định trực tiếp; nguyên nhân khách quan là điều kiện hỗ trợ quan trọng.',
+      'D. Chỉ có sự viện trợ vũ khí quốc tế mới tạo ra bước ngoặt trên chiến trường.'
+    ],
+    correct: 2,
+    explain: 'Chính xác! Sức mạnh nội lực dân tộc (chủ quan) giữ vai trò quyết định trực tiếp; sức mạnh đoàn kết quốc tế và thời đại (khách quan) phát huy tác dụng thông qua nhân tố chủ quan.'
+  },
+  {
+    q: 'Câu 4: Thắng lợi của cuộc kháng chiến chống Mỹ, cứu nước (1954 – 1975) đã mở ra kỷ nguyên mới nào cho lịch sử dân tộc Việt Nam?',
+    options: [
+      'A. Kỷ nguyên độc lập, thống nhất, cả nước đi lên chủ nghĩa xã hội.',
+      'B. Kỷ nguyên bước đầu giành chính quyền dân chủ nhân dân ở từng địa phương.',
+      'C. Kỷ nguyên tạm thời hòa hoãn để chuẩn bị tổng khởi nghĩa.',
       'D. Kỷ nguyên dân chủ tư sản kiểu mới.'
     ],
     correct: 0,
-    explain: 'Chính xác! Thắng lợi này chấm dứt 21 năm chống Mỹ và 30 năm chiến tranh giải phóng, mở ra kỷ nguyên đất nước độc lập, thống nhất, đi lên chủ nghĩa xã hội.'
+    explain: 'Chính xác! Đại thắng mùa Xuân 1975 kết thúc 21 năm chống Mỹ và 30 năm chiến tranh giải phóng dân tộc (1945–1975), mở ra kỷ nguyên đất nước độc lập, thống nhất, đi lên CNXH.'
   },
   {
-    q: 'Câu 3: Đại hội đại biểu toàn quốc lần thứ IV của Đảng (12/1976) đã đánh giá thắng lợi của cuộc kháng chiến chống Mỹ, cứu nước như thế nào?',
+    q: 'Câu 5: Đại hội đại biểu toàn quốc lần thứ IV của Đảng (12/1976) đã đánh giá tầm vóc quốc tế của thắng lợi kháng chiến chống Mỹ, cứu nước như thế nào?',
     options: [
       'A. Là chiến thắng quân sự lớn nhất của châu Á thế kỷ XIX.',
       'B. Là một chiến công vĩ đại của thế kỷ XX, một sự kiện có tầm quan trọng quốc tế to lớn và có tính thời đại sâu sắc.',
@@ -5731,13 +6103,22 @@ function highlightMarkup(text, highlights = []) {
   return out;
 }
 
+function imgTag(key, alt = '', cls = '', extraAttrs = '') {
+  const p = ARCHIVE_PHOTOS[key] || ARCHIVE_PHOTOS.palaceHero;
+  const posStyle = p.pos ? ` style="object-position:${esc(p.pos)}"` : '';
+  const clsAttr = cls ? ` class="${esc(cls)}"` : '';
+  const remAttr = p.remoteUrl ? ` data-remote="${esc(p.remoteUrl)}"` : '';
+  const onErr = `if(!this.dataset.retried&&this.dataset.remote){this.dataset.retried='1';this.src=this.dataset.remote;}else{this.style.display='none';if(this.nextElementSibling&&this.nextElementSibling.classList.contains('ph-fallback'))this.nextElementSibling.style.display='block';}`;
+  return `<img${clsAttr} src="${esc(p.url)}"${remAttr}${posStyle} alt="${esc(alt)}" ${extraAttrs} onerror="${onErr}">`;
+}
+
 function photoHtml(key, extraClass = '', withCaption = false, customAlt = '') {
   const p = ARCHIVE_PHOTOS[key] || ARCHIVE_PHOTOS.palaceHero;
   const alt = customAlt || p.caption;
   const fbSvg = SVG_ART[p.fallback] || SVG_ART.overviewBanner;
   return `
     <div class="ph ${extraClass}" data-photo-key="${esc(key)}" tabindex="0" role="button" aria-label="Phóng to ảnh: ${esc(alt)}">
-      <img src="${esc(p.url)}" alt="${esc(alt)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+      ${imgTag(key, alt)}
       <div class="ph-fallback" style="display:none;width:100%;height:100%">${fbSvg}</div>
       <span class="zoom-hint">${ICON.search}<span>Phóng to</span></span>
       ${withCaption ? `<div class="cap">${esc(p.caption)}</div>` : ''}
@@ -5849,6 +6230,9 @@ function renderSlide(s, i) {
 
     case 'A_GROUP': {
       inner = `
+        ${imgTag('palaceHero', '', 'group-bg-photo px-layer', 'data-depth="0.28"')}
+        <div class="group-bg-scrim" aria-hidden="true"></div>
+        <div class="group-drum-halo" aria-hidden="true">${BRONZE_DRUM_OUTER_SVG}</div>
         <div class="sc-inner flush">
           <div class="lay-group">
             <div class="group-watermark" aria-hidden="true">7</div>
@@ -5866,6 +6250,14 @@ function renderSlide(s, i) {
                 `).join('')}
               </div>
               <p class="group-footer" data-ed="sub">${esc(s.footer)}</p>
+              <div class="group-actions">
+                <button type="button" class="group-cta-btn" data-goto="1">
+                  <span>Bắt đầu thuyết trình</span>${ICON.arrow}
+                </button>
+                <button type="button" class="group-cta-btn ghost" data-replay-intro="1">
+                  ${ICON.cinema}<span>Xem phim Intro mở màn</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>`;
@@ -5950,7 +6342,7 @@ function renderSlide(s, i) {
 
     case 'A_COVER': {
       inner = `
-        <img class="cover-bg px-layer" data-depth="0.3" src="${esc(ARCHIVE_PHOTOS.palaceHero.url)}" alt="" onerror="this.style.display='none'">
+        ${imgTag('palaceHero', '', 'cover-bg px-layer', 'data-depth="0.3"')}
         <div class="cover-scrim"></div>
         <div class="sc-inner flush">
           <div class="lay-cover">
@@ -6026,6 +6418,7 @@ function renderSlide(s, i) {
 
     case 'A_SECTION': {
       inner = `
+        ${s.bgPhoto ? `${imgTag(s.bgPhoto, '', 'sec-bg-photo px-layer', 'data-depth="0.26"')}<div class="sec-bg-scrim" aria-hidden="true"></div>` : ''}
         <div class="sc-inner">
           <div class="s-head">
             <div class="s-head-top">
@@ -6094,7 +6487,7 @@ function renderSlide(s, i) {
                 <div class="portrait-wrap">
                   <div class="portrait" data-photo-key="${esc(s.photo)}" tabindex="0" role="button" aria-label="Phóng to chân dung Chủ tịch Hồ Chí Minh">
                     <div class="portrait-in">
-                      <img src="${esc(ARCHIVE_PHOTOS[s.photo].url)}" alt="${esc(s.portraitName)}">
+                      ${imgTag(s.photo, s.portraitName)}
                     </div>
                     <span class="zoom-hint">${ICON.search}<span>Phóng to</span></span>
                   </div>
@@ -6117,7 +6510,8 @@ function renderSlide(s, i) {
               ${s.pillars.map((p, ri) => `
                 <article class="card pillar" style="--ri:${ri}">
                   <div class="pillar-photo" data-photo-key="${esc(p.photo)}" tabindex="0" role="button" aria-label="Phóng to ảnh minh họa: ${esc(p.title)}">
-                    <img src="${esc(ARCHIVE_PHOTOS[p.photo].url)}" alt="${esc(p.title)}">
+                    ${imgTag(p.photo, p.title)}
+                    <div class="ph-fallback" style="display:none;width:100%;height:100%">${SVG_ART[ARCHIVE_PHOTOS[p.photo]?.fallback] || SVG_ART.overviewBanner}</div>
                     <span class="pillar-num">${esc(p.num)}</span>
                     <span class="zoom-hint">${ICON.search}<span>Phóng to</span></span>
                   </div>
@@ -6148,7 +6542,8 @@ function renderSlide(s, i) {
                   <span>NHÂN TỐ</span>
                 </div>
                 <div class="cause-photo">
-                  <img src="${esc(ARCHIVE_PHOTOS[item.photo].url)}" alt="${esc(item.title)}">
+                  ${imgTag(item.photo, item.title)}
+                  <div class="ph-fallback" style="display:none;width:100%;height:100%">${SVG_ART[ARCHIVE_PHOTOS[item.photo]?.fallback] || SVG_ART.intlSupportArt}</div>
                 </div>
                 <div class="cause-text">
                   <h3>${esc(item.title)}</h3>
@@ -6248,7 +6643,7 @@ function renderSlide(s, i) {
                 ${s.rows.map((r, ri) => `
                   <div class="tl-row" style="--ri:${ri};--start:${esc(r.start)}">
                     <div class="tl-num">
-                      <span class="tl-val" data-count-to="${r.num}">0</span>
+                      <span class="tl-val" data-count-to="${r.num}">${r.num}</span>
                       <span class="tl-unit">${esc(r.unit)}</span>
                     </div>
                     ${photoHtml(r.photo, 'tl-thumb', false, r.bold)}
@@ -6283,7 +6678,7 @@ function renderSlide(s, i) {
             <figure class="cinema-film">
               <div class="cinema-screen">
                 <video preload="metadata" playsinline controls
-                  poster="${esc(ARCHIVE_PHOTOS[s.poster].url)}"
+                  poster="${esc(s.posterUrl || ARCHIVE_PHOTOS[s.poster].url)}"
                   aria-label="${esc(s.caption)}">
                   <source src="${esc(s.videoSrc)}" type="video/mp4">
                 </video>
@@ -6295,6 +6690,13 @@ function renderSlide(s, i) {
                   <p>Hãy đặt tệp <strong>video.mp4</strong> cạnh tệp HTML này rồi tải lại trang.</p>
                 </div>
               </div>
+              ${s.chapters ? `
+                <div class="cinema-chapters" aria-label="Các phân cảnh tiêu biểu trong tư liệu">
+                  ${s.chapters.map(ch => `
+                    <button type="button" class="cinema-chap-btn" data-video-seek="${ch.time}">
+                      <b>${esc(ch.code)}</b><span>${esc(ch.label)}</span>
+                    </button>`).join('')}
+                </div>` : ''}
               <figcaption class="cinema-caption">
                 <span><strong>Tư liệu:</strong> ${esc(s.caption)}</span>
               </figcaption>
@@ -6324,7 +6726,8 @@ function renderSlide(s, i) {
               ${s.steps.map((st, ri) => `
                 <article class="card step" style="--ri:${ri}">
                   <div class="step-photo" data-photo-key="${esc(st.photo)}" tabindex="0" role="button" aria-label="Phóng to ảnh: ${esc(st.title)}">
-                    <img src="${esc(ARCHIVE_PHOTOS[st.photo].url)}" alt="${esc(st.title)}">
+                    ${imgTag(st.photo, st.title)}
+                    <div class="ph-fallback" style="display:none;width:100%;height:100%">${SVG_ART[ARCHIVE_PHOTOS[st.photo]?.fallback] || SVG_ART.overviewBanner}</div>
                     <span class="step-badge">${esc(st.num)}</span>
                     <span class="step-tag">${esc(st.tag)}</span>
                     <span class="zoom-hint">${ICON.search}<span>Phóng to</span></span>
@@ -6351,7 +6754,8 @@ function renderSlide(s, i) {
               ${s.cards.map((c, ri) => `
                 <article class="card impact" style="--ri:${ri}">
                   <div class="impact-photo" data-photo-key="${esc(c.photo)}" tabindex="0" role="button" aria-label="Phóng to ảnh: ${esc(c.title)}">
-                    <img src="${esc(ARCHIVE_PHOTOS[c.photo].url)}" alt="${esc(c.title)}">
+                    ${imgTag(c.photo, c.title)}
+                    <div class="ph-fallback" style="display:none;width:100%;height:100%">${SVG_ART[ARCHIVE_PHOTOS[c.photo]?.fallback] || SVG_ART.intlSupportArt}</div>
                     <span class="impact-num">${esc(c.num)}</span>
                     <span class="zoom-hint">${ICON.search}<span>Phóng to</span></span>
                   </div>
@@ -6398,6 +6802,7 @@ function renderSlide(s, i) {
                 <article class="lesson-card" data-num="${esc(l.num)}" style="--ri:${ri}">
                   <div class="lesson-card-num">${esc(l.num)}</div>
                   <div class="lesson-card-body">
+                    ${l.tag ? `<span class="lesson-tag">${esc(l.tag)}</span>` : ''}
                     <h3>${esc(l.title)}</h3>
                     <p>${esc(l.desc)}</p>
                   </div>
@@ -6448,7 +6853,7 @@ function renderSlide(s, i) {
                     const p = ARCHIVE_PHOTOS[m.photo];
                     return `
                       <button class="mo-tile" style="--mi:${mi};--wave:${wave}" data-photo-key="${esc(m.photo)}" type="button" aria-label="Phóng to: ${esc(m.label)}">
-                        <img src="${esc(p.url)}" alt="${esc(m.label)}">
+                        ${imgTag(m.photo, m.label)}
                         <span class="mo-idx">${String(mi + 1).padStart(2, '0')}</span>
                         <span class="mo-cap">${esc(m.label)}</span>
                       </button>`;
@@ -6509,9 +6914,12 @@ class PresentationEngine {
     this.buildOverview();
     this.bindEvents();
     this.initCanvases();
-    this.goTo(0, true);
+    // URL params: ?slide=N (1-based) jumps to a page, ?nointro skips the opening film
+    const qp = new URLSearchParams(window.location.search);
+    const startSlide = Math.min(this.slides.length, Math.max(1, parseInt(qp.get('slide') || '1', 10) || 1)) - 1;
+    this.goTo(startSlide, true);
     this.intro = new PCIntroDirector(this);
-    this.intro.startOnBoot();
+    if (!qp.has('nointro') && !qp.has('slide')) this.intro.startOnBoot();
   }
 
   initIcons() {
@@ -6814,15 +7222,22 @@ class PresentationEngine {
   openDeepDive(itemIdx) {
     const s = this.slides[this.cur];
     if (!s || !s.items || !s.items[itemIdx]) return;
+    this.ddIdx = itemIdx;
+    const total = s.items.length;
     const item = s.items[itemIdx];
     const p = ARCHIVE_PHOTOS[item.photo] || ARCHIVE_PHOTOS.palaceHero;
     document.getElementById('dd-modal-content').innerHTML = `
-      <div class="dd-photo">
-        <img src="${esc(p.url)}" alt="${esc(item.title)}">
+      <div class="dd-photo" data-photo-key="${esc(item.photo)}" role="button" tabindex="0" title="Nhấn để phóng to ảnh">
+        ${imgTag(item.photo, item.title)}
       </div>
       <div class="dd-content">
+        <span class="dd-kicker">Nhân tố quốc tế 0${itemIdx + 1} / 0${total}</span>
         <h3>${esc(item.detailTitle || item.title)}</h3>
         <p>${esc(item.detailText || item.short)}</p>
+        <div class="dd-nav-row">
+          <button type="button" class="dd-nav-btn" data-dd-nav="${(itemIdx - 1 + total) % total}">❮ Nhân tố trước</button>
+          <button type="button" class="dd-nav-btn" data-dd-nav="${(itemIdx + 1) % total}">Nhân tố tiếp ❯</button>
+        </div>
       </div>`;
     document.getElementById('deep-dive-overlay').classList.add('open');
   }
@@ -6830,8 +7245,16 @@ class PresentationEngine {
   openLightbox(photoKey) {
     const p = ARCHIVE_PHOTOS[photoKey];
     if (!p) return;
-    document.getElementById('lb-img').src = p.url;
-    document.getElementById('lb-img').alt = p.caption;
+    const imgEl = document.getElementById('lb-img');
+    imgEl.onerror = function() {
+      if (!this.dataset.retried && p.remoteUrl) {
+        this.dataset.retried = '1';
+        this.src = p.remoteUrl;
+      }
+    };
+    delete imgEl.dataset.retried;
+    imgEl.src = p.url;
+    imgEl.alt = p.caption;
     document.getElementById('lb-caption').textContent = p.caption;
     document.getElementById('photo-lightbox').classList.add('open');
   }
@@ -7018,6 +7441,35 @@ class PresentationEngine {
         return;
       }
 
+      const ddNav = e.target.closest('[data-dd-nav]');
+      if (ddNav) {
+        e.stopPropagation();
+        this.openDeepDive(parseInt(ddNav.getAttribute('data-dd-nav'), 10));
+        return;
+      }
+
+      const replayIntroBtn = e.target.closest('[data-replay-intro]');
+      if (replayIntroBtn) {
+        e.stopPropagation();
+        this.intro?.replay(true);
+        return;
+      }
+
+      const videoSeekBtn = e.target.closest('[data-video-seek]');
+      if (videoSeekBtn) {
+        e.stopPropagation();
+        const sec = parseFloat(videoSeekBtn.getAttribute('data-video-seek')) || 0;
+        const fig = videoSeekBtn.closest('.cinema-film');
+        const vid = fig?.querySelector('video');
+        const screen = fig?.querySelector('.cinema-screen');
+        if (vid) {
+          vid.currentTime = sec;
+          screen?.classList.add('is-playing');
+          vid.play().catch(() => {});
+        }
+        return;
+      }
+
       const ddBtn = e.target.closest('[data-dd-idx]');
       if (ddBtn) {
         e.stopPropagation();
@@ -7186,12 +7638,22 @@ class PresentationEngine {
             e.preventDefault();
             this.intro.igniteFromStar();
           }
+        } else if (e.key === 'm' || e.key === 'M') {
+          e.preventDefault();
+          this.intro.toggleSound();
+        } else if (e.key === 'k' || e.key === 'K') {
+          e.preventDefault();
+          this.intro.togglePlayPause();
+        } else if (this.intro.currentAct === 1 && e.key === 'ArrowRight') {
+          e.preventDefault();
+          this.intro.enterAct(2, true);
         } else if (e.key === ' ' || e.code === 'Space' || e.key === 'Enter' || e.key === 'ArrowRight') {
           e.preventDefault();
-          this.intro.dismiss(false);
-        } else if (e.key === '1' || e.key === '2' || e.key === '3') {
-          e.preventDefault();
-          this.intro.jumpToAct(parseInt(e.key, 10));
+          if (this.intro.currentAct === 1 && (e.key === ' ' || e.code === 'Space')) {
+            this.intro.togglePlayPause();
+          } else {
+            this.intro.dismiss(false);
+          }
         }
         return;
       }
@@ -7364,7 +7826,7 @@ class PresentationEngine {
 }
 
 /* =====================================================================
-   7. PC-ONLY CINEMATIC INTRO DIRECTOR (DESKTOP >= 901x601 ONLY)
+   7. CINEMATIC DOCUMENTARY VIDEO INTRO DIRECTOR
    ===================================================================== */
 class PCIntroDirector {
   constructor(engine) {
@@ -7372,14 +7834,18 @@ class PCIntroDirector {
     this.root = document.getElementById('pc-intro');
     if (!this.root) return;
 
-    this.pcQuery = window.matchMedia('(min-width: 901px) and (min-height: 601px)');
+    this.pcQuery = window.matchMedia('(hover: hover) and (pointer: fine), (min-width: 1024px) and (min-height: 640px)');
     this.canvas = document.getElementById('intro-canvas');
     this.ctx = this.canvas ? this.canvas.getContext('2d') : null;
     this.flareEl = document.getElementById('intro-flare');
-    this.yearEl = document.getElementById('intro-year');
-    this.dateEl = document.getElementById('intro-milestone-date');
-    this.labelEl = document.getElementById('intro-milestone-label');
+    this.filmStage = document.getElementById('intro-film-stage');
+    this.video = document.getElementById('intro-film');
+    this.tlTrack = document.getElementById('intro-tl-track');
     this.tlFillEl = document.getElementById('intro-tl-fill');
+    this.playBtn = document.getElementById('intro-play-btn');
+    this.playLabel = document.getElementById('intro-play-label');
+    this.timecodeEl = document.getElementById('intro-timecode');
+    this.toLockupBtn = document.getElementById('intro-to-lockup-btn');
     this.autoBarEl = document.getElementById('intro-auto-bar');
     this.enterBtn = document.getElementById('intro-enter-btn');
     this.skipBtn = document.getElementById('intro-skip-btn');
@@ -7389,40 +7855,47 @@ class PCIntroDirector {
     this.starGate = document.getElementById('intro-star-gate');
     this.starTrigger = document.getElementById('intro-star-trigger');
     this.gateSkipBtn = document.getElementById('intro-gate-skip');
+    this.lockupAct = document.getElementById('intro-act-2');
 
-    this.acts = [
-      document.getElementById('intro-act-1'),
-      document.getElementById('intro-act-2'),
-      document.getElementById('intro-act-3')
-    ];
+    // Fallback reel elements
+    this.fbImg = document.getElementById('fb-slide-img');
+    this.fbYear = document.getElementById('fb-year');
+    this.fbDate = document.getElementById('fb-date');
+    this.fbText = document.getElementById('fb-text');
+
     this.tlSteps = Array.from(this.root.querySelectorAll('.intro-tl-step'));
+    this.pillarChips = Array.from(this.root.querySelectorAll('[data-intro-goto]'));
 
     this.active = false;
     this.leaving = false;
     this.igniting = false;
     this.currentAct = 0;
-    this.soundEnabled = false;
+    this.soundEnabled = true;
+    this.useFallback = false;
+    this.fbPaused = false;
+    this.fbElapsed = 0;
+    this.fbDuration = 22000;
+    this.fbRaf = null;
     this.audioCtx = null;
     this.autoPaused = false;
     this.autoElapsed = 0;
-    this.autoDuration = 4800;
+    this.autoDuration = 5800;
     this.autoRaf = null;
     this.autoLastTs = 0;
+    this.dockIdleTimer = null;
     this.timers = [];
     this.rafId = null;
-    this.yearRaf = null;
     this.embers = [];
     this.waves = [];
     this.mouseNx = 0;
     this.mouseNy = 0;
 
-    this.milestones = [
-      { year: 1954, date: '07 · 05 · 1954', label: 'Chiến thắng Điện Biên Phủ — Mở đầu chặng đường lịch sử mới' },
-      { year: 1960, date: '17 · 01 · 1960', label: 'Phong trào Đồng khởi — Cách mạng miền Nam chuyển sang thế tiến công' },
-      { year: 1968, date: '30 · 01 · 1968', label: 'Tổng tiến công & nổi dậy Xuân Mậu Thân — Lung lay ý chí xâm lược' },
-      { year: 1972, date: '18 – 29 · 12 · 1972', label: 'Chiến thắng “Điện Biên Phủ trên không” — Đập tan tập kích B-52' },
-      { year: 1973, date: '27 · 01 · 1973', label: 'Hiệp định Paris — Mỹ rút hết quân viễn chinh về nước' },
-      { year: 1975, date: '30 · 04 · 1975', label: 'ĐẠI THẮNG MÙA XUÂN — Giải phóng miền Nam, thống nhất đất nước!' }
+    this.fbReelData = [
+      { at: 0, photo: 'dienBien1954', year: '1954', date: '07 · 05 · 1954 — ĐIỆN BIÊN PHỦ', text: 'Chiến thắng “lừng lẫy năm châu, chấn động địa cầu” — mở đầu chặng đường lịch sử mới.' },
+      { at: 0.18, photo: 'hoChiMinh', year: '1954 – 1965', date: 'CHÂN LÝ THỜI ĐẠI — CHỦ TỊCH HỒ CHÍ MINH', text: '“Không có gì quý hơn độc lập, tự do” — ngọn cờ dẫn dắt toàn dân tộc.' },
+      { at: 0.36, photo: 'truongSonSupply', year: '1965 – 1968', date: 'ĐƯỜNG TRƯỜNG SƠN & XUÂN MẬU THÂN 1968', text: 'Hậu phương lớn miền Bắc dốc sức chi viện cho tiền tuyến lớn miền Nam.' },
+      { at: 0.56, photo: 'hanoiB52', year: '1972 – 1973', date: 'ĐIỆN BIÊN PHỦ TRÊN KHÔNG & HIỆP ĐỊNH PARIS', text: 'Đập tan cuộc tập kích B-52, buộc Mỹ ký Hiệp định Paris và rút quân về nước.' },
+      { at: 0.78, photo: 'tank843', year: '30/4/1975', date: '11 GIỜ 30 PHÚT NGÀY 30 · 04 · 1975', text: 'Xe tăng Quân giải phóng tiến vào Dinh Độc Lập — non sông thu về một mối!' }
     ];
 
     this.hydrateSvgs();
@@ -7445,11 +7918,29 @@ class PCIntroDirector {
     const outer = document.getElementById('intro-drum-outer');
     const birds = document.getElementById('intro-drum-birds');
     const core = document.getElementById('intro-drum-core');
-    const rule = document.getElementById('intro-quote-rule');
     if (outer) outer.innerHTML = BRONZE_DRUM_OUTER_SVG;
     if (birds) birds.innerHTML = BRONZE_DRUM_BIRDS_SVG;
     if (core) core.innerHTML = BRONZE_DRUM_CORE_SVG;
-    if (rule) rule.innerHTML = DIVIDER_SVG;
+  }
+
+  fmtTime(sec) {
+    const s = Math.max(0, Math.floor(sec || 0));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+  }
+
+  bumpDock() {
+    if (!this.root) return;
+    this.root.classList.remove('dock-idle');
+    clearTimeout(this.dockIdleTimer);
+    if (this.active && this.currentAct === 1) {
+      this.dockIdleTimer = setTimeout(() => {
+        if (this.active && this.currentAct === 1 && this.video && !this.video.paused) {
+          this.root.classList.add('dock-idle');
+        }
+      }, 2600);
+    }
   }
 
   bindUI() {
@@ -7476,10 +7967,34 @@ class PCIntroDirector {
       this.enterBtn.addEventListener('mouseleave', () => { this.autoPaused = false; });
     }
 
+    this.pillarChips.forEach(chip => {
+      chip.addEventListener('click', e => {
+        e.stopPropagation();
+        const targetSlide = parseInt(chip.getAttribute('data-intro-goto'), 10) || 0;
+        this.dismiss(false, targetSlide);
+      });
+      chip.addEventListener('mouseenter', () => { this.autoPaused = true; });
+      chip.addEventListener('mouseleave', () => { this.autoPaused = false; });
+    });
+
     if (this.skipBtn) {
       this.skipBtn.addEventListener('click', e => {
         e.stopPropagation();
         this.dismiss(true);
+      });
+    }
+
+    if (this.toLockupBtn) {
+      this.toLockupBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        this.enterAct(2, true);
+      });
+    }
+
+    if (this.playBtn) {
+      this.playBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        this.togglePlayPause();
       });
     }
 
@@ -7490,37 +8005,126 @@ class PCIntroDirector {
       });
     }
 
+    if (this.tlTrack) {
+      this.tlTrack.addEventListener('click', e => {
+        e.stopPropagation();
+        const rect = this.tlTrack.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        if (this.currentAct !== 1) this.enterAct(1, true);
+        if (!this.useFallback && this.video && this.video.duration) {
+          this.video.currentTime = ratio * this.video.duration;
+          this.video.play().catch(() => {});
+          this.syncPlayLabel(false);
+        } else if (this.useFallback) {
+          this.fbElapsed = ratio * this.fbDuration;
+        }
+        this.bumpDock();
+      });
+    }
+
     this.tlSteps.forEach(btn => {
       btn.addEventListener('click', e => {
         e.stopPropagation();
-        const actNum = parseInt(btn.getAttribute('data-intro-act'), 10);
-        if (actNum >= 1 && actNum <= 3) this.jumpToAct(actNum);
+        const seekSec = parseFloat(btn.getAttribute('data-seek')) || 0;
+        if (this.currentAct !== 1) this.enterAct(1, true);
+        if (!this.useFallback && this.video) {
+          this.video.currentTime = seekSec;
+          this.video.play().catch(() => {});
+          this.syncPlayLabel(false);
+        } else if (this.useFallback) {
+          this.fbElapsed = (seekSec / 62) * this.fbDuration;
+        }
+        this.bumpDock();
       });
     });
+
+    if (this.video) {
+      this.video.addEventListener('click', () => this.togglePlayPause());
+      this.video.addEventListener('timeupdate', () => this.onVideoProgress());
+      this.video.addEventListener('ended', () => {
+        if (this.active && this.currentAct === 1) {
+          this.enterAct(2, true);
+        }
+      });
+      this.video.addEventListener('error', () => {
+        this.useFallback = true;
+        if (this.filmStage) this.filmStage.classList.add('use-fallback');
+        if (this.active && this.currentAct === 1) {
+          this.startFallbackReel();
+        }
+      });
+    }
 
     this.root.addEventListener('mousemove', e => {
       if (!this.active || this.leaving) return;
       const rect = this.root.getBoundingClientRect();
       this.mouseNx = (e.clientX - rect.left) / rect.width - 0.5;
       this.mouseNy = (e.clientY - rect.top) / rect.height - 0.5;
+      this.bumpDock();
     }, { passive: true });
 
     window.addEventListener('resize', () => {
-      if (this.active && !this.isPcViewport()) {
-        this.forceHideImmediate();
-      } else if (this.active) {
-        this.resizeCanvas();
-      }
+      if (this.active) this.resizeCanvas();
     });
+  }
+
+  syncPlayLabel(paused) {
+    if (this.playLabel) {
+      this.playLabel.textContent = paused ? '▶ Tiếp tục' : '⏸ Đang phát';
+    }
+  }
+
+  togglePlayPause() {
+    if (!this.active || this.currentAct !== 1) return;
+    if (!this.useFallback && this.video) {
+      if (this.video.paused) {
+        this.video.play().catch(() => {});
+        this.syncPlayLabel(false);
+      } else {
+        this.video.pause();
+        this.syncPlayLabel(true);
+        this.root.classList.remove('dock-idle');
+      }
+    } else if (this.useFallback) {
+      this.fbPaused = !this.fbPaused;
+      this.syncPlayLabel(this.fbPaused);
+    }
+  }
+
+  syncSoundUI() {
+    if (this.soundBtn) this.soundBtn.classList.toggle('sound-on', this.soundEnabled);
+    if (this.soundLabel) this.soundLabel.textContent = this.soundEnabled ? '🔊 Âm thanh' : '🔇 Đã tắt tiếng';
+    if (this.video) {
+      this.video.muted = !this.soundEnabled;
+      this.video.volume = 0.92;
+    }
   }
 
   toggleSound() {
     this.soundEnabled = !this.soundEnabled;
-    if (this.soundBtn) this.soundBtn.classList.toggle('sound-on', this.soundEnabled);
-    if (this.soundLabel) this.soundLabel.textContent = this.soundEnabled ? 'Âm thanh: Bật' : 'Âm thanh: Tắt';
-    if (this.soundEnabled) {
+    this.syncSoundUI();
+    if (this.soundEnabled && this.currentAct === 2) {
       this.playTone('chime');
     }
+  }
+
+  onVideoProgress() {
+    if (!this.video || this.currentAct !== 1) return;
+    const cur = this.video.currentTime || 0;
+    const dur = this.video.duration || 62;
+    const pct = Math.min(100, (cur / dur) * 100);
+    if (this.tlFillEl) this.tlFillEl.style.width = `${pct.toFixed(1)}%`;
+    if (this.timecodeEl) this.timecodeEl.textContent = `${this.fmtTime(cur)} / ${this.fmtTime(dur)}`;
+
+    let activeIdx = 0;
+    this.tlSteps.forEach((step, idx) => {
+      const sTime = parseFloat(step.getAttribute('data-seek')) || 0;
+      if (cur >= sTime - 0.3) activeIdx = idx;
+    });
+    this.tlSteps.forEach((step, idx) => {
+      step.classList.toggle('is-past', idx < activeIdx);
+      step.classList.toggle('is-now', idx === activeIdx);
+    });
   }
 
   playTone(kind) {
@@ -7540,7 +8144,7 @@ class PCIntroDirector {
         osc.frequency.setValueAtTime(118, now);
         osc.frequency.exponentialRampToValueAtTime(42, now + 0.55);
         gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.28, now + 0.02);
+        gain.gain.linearRampToValueAtTime(0.24, now + 0.02);
         gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.72);
         osc.connect(gain);
         gain.connect(ctx.destination);
@@ -7553,7 +8157,7 @@ class PCIntroDirector {
           osc.type = 'triangle';
           osc.frequency.setValueAtTime(freq, now + idx * 0.065);
           gain.gain.setValueAtTime(0.0008, now + idx * 0.065);
-          gain.gain.linearRampToValueAtTime(0.075, now + idx * 0.065 + 0.02);
+          gain.gain.linearRampToValueAtTime(0.068, now + idx * 0.065 + 0.02);
           gain.gain.exponentialRampToValueAtTime(0.0006, now + idx * 0.065 + 1.1);
           osc.connect(gain);
           gain.connect(ctx.destination);
@@ -7568,18 +8172,46 @@ class PCIntroDirector {
   }
 
   startOnBoot() {
-    if (!this.root || !this.isPcViewport()) return;
+    if (!this.root) return;
+    const qp = new URLSearchParams(window.location.search);
+    if (qp.has('introact')) {
+      const act = parseInt(qp.get('introact'), 10) || 0;
+      const tSec = parseFloat(qp.get('introtime') || '0') || 0;
+      this.start();
+      if (act === 1) {
+        this.soundEnabled = false;
+        this.syncSoundUI();
+        this.enterAct(1, false);
+        if (this.video) {
+          const seekIt = () => {
+            this.video.currentTime = tSec;
+            this.video.pause();
+            this.onVideoProgress();
+          };
+          if (this.video.readyState >= 1) seekIt();
+          else this.video.addEventListener('loadedmetadata', seekIt, { once: true });
+        }
+      } else if (act === 2) {
+        this.soundEnabled = false;
+        this.syncSoundUI();
+        this.enterAct(2, false);
+      }
+      return;
+    }
+    if (!this.isPcViewport()) return;
     this.start();
   }
 
-  replay() {
-    if (!this.root || !this.isPcViewport()) return;
+  replay(allowAnyViewport = true) {
+    if (!this.root) return;
+    if (!allowAnyViewport && !this.isPcViewport()) return;
     this.engine.goTo(0, true);
     this.start();
   }
 
   start() {
     this.clearTimers();
+    this.stopVideo();
     this.leaving = false;
     this.igniting = false;
     this.active = true;
@@ -7589,26 +8221,58 @@ class PCIntroDirector {
     if (this.autoBarEl) this.autoBarEl.style.width = '0%';
     if (this.tlFillEl) this.tlFillEl.style.width = '0%';
     if (this.starGate) this.starGate.classList.remove('is-igniting');
+    if (this.lockupAct) this.lockupAct.classList.remove('is-visible');
 
     document.body.classList.add('intro-active');
-    this.root.classList.remove('is-leaving');
+    this.root.classList.remove('is-leaving', 'dock-idle');
     this.root.classList.add('is-active');
     this.root.setAttribute('data-act', '0');
+    if (this.video && this.video.preload !== 'auto') {
+      this.video.preload = 'auto';
+    }
 
-    this.acts.forEach(a => a && a.classList.remove('is-visible', 'is-exiting'));
     this.initCanvasParticles();
     this.startRenderLoop();
+  }
+
+  stopVideo() {
+    if (this.video) {
+      try { this.video.pause(); } catch (_) {}
+    }
+    if (this.fbRaf) {
+      cancelAnimationFrame(this.fbRaf);
+      this.fbRaf = null;
+    }
   }
 
   igniteFromStar() {
     if (!this.active || this.leaving || this.igniting || this.currentAct !== 0) return;
     this.igniting = true;
 
-    // User click unlocks Web Audio seamlessly for ceremonial drum & chime
+    // User gesture unlocks full orchestral soundtrack in intro.mp4 + WebAudio
     this.soundEnabled = true;
-    if (this.soundBtn) this.soundBtn.classList.add('sound-on');
-    if (this.soundLabel) this.soundLabel.textContent = 'Âm thanh: Bật';
-    this.playTone('reveal');
+    this.syncSoundUI();
+    this.playTone('drum');
+
+    // Start intro.mp4 immediately inside the user gesture so audio is 100% permitted
+    if (!this.useFallback && this.video) {
+      this.video.currentTime = 0;
+      this.video.muted = false;
+      this.video.volume = 0.92;
+      const playPromise = this.video.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          // If unmuted play is restricted by browser policy, play muted seamlessly
+          this.soundEnabled = false;
+          this.syncSoundUI();
+          this.video.play().catch(() => {
+            this.useFallback = true;
+            if (this.filmStage) this.filmStage.classList.add('use-fallback');
+          });
+        });
+      }
+      this.syncPlayLabel(false);
+    }
 
     if (this.starGate) {
       this.starGate.classList.add('is-igniting');
@@ -7622,7 +8286,7 @@ class PCIntroDirector {
       if (this.starGate) {
         this.schedule(() => this.starGate.classList.remove('is-igniting'), 760);
       }
-    }, 520);
+    }, 440);
   }
 
   schedule(fn, delay) {
@@ -7634,9 +8298,10 @@ class PCIntroDirector {
   clearTimers() {
     this.timers.forEach(id => clearTimeout(id));
     this.timers = [];
-    if (this.yearRaf) {
-      cancelAnimationFrame(this.yearRaf);
-      this.yearRaf = null;
+    clearTimeout(this.dockIdleTimer);
+    if (this.fbRaf) {
+      cancelAnimationFrame(this.fbRaf);
+      this.fbRaf = null;
     }
     if (this.autoRaf) {
       cancelAnimationFrame(this.autoRaf);
@@ -7644,57 +8309,35 @@ class PCIntroDirector {
     }
   }
 
-  jumpToAct(actNum) {
-    if (!this.active || this.leaving) return;
-    this.clearTimers();
-    this.enterAct(actNum, true);
-  }
-
   enterAct(actNum, autoAdvance = true) {
-    const prevAct = this.currentAct;
+    this.clearTimers();
     this.currentAct = actNum;
     this.root.setAttribute('data-act', String(actNum));
-
-    this.acts.forEach((el, idx) => {
-      if (!el) return;
-      const n = idx + 1;
-      if (n === actNum) {
-        el.classList.remove('is-exiting');
-        // Force animation restart for SVG star draw & lockups
-        el.classList.remove('is-visible');
-        void el.offsetWidth;
-        el.classList.add('is-visible');
-      } else if (n === prevAct) {
-        el.classList.remove('is-visible');
-        el.classList.add('is-exiting');
-      } else {
-        el.classList.remove('is-visible', 'is-exiting');
-      }
-    });
-
-    this.tlSteps.forEach((step, idx) => {
-      const n = idx + 1;
-      step.classList.toggle('is-past', n < actNum);
-      step.classList.toggle('is-now', n === actNum);
-    });
-
-    if (this.tlFillEl) {
-      const pct = actNum === 1 ? '33.3%' : actNum === 2 ? '66.6%' : '100%';
-      this.tlFillEl.style.width = pct;
-    }
-
-    this.triggerFlare();
+    this.root.classList.remove('dock-idle');
 
     if (actNum === 1) {
-      this.playTone('drum');
-      this.runYearOdometer(autoAdvance);
-    } else if (actNum === 2) {
-      this.spawnShockwave('rgba(255, 224, 130, 0.78)', 0.42);
-      this.playTone('chime');
-      if (autoAdvance) {
-        this.schedule(() => this.enterAct(3, true), 2900);
+      if (this.lockupAct) this.lockupAct.classList.remove('is-visible');
+      this.triggerFlare();
+      this.bumpDock();
+      if (this.useFallback) {
+        this.startFallbackReel();
+      } else if (this.video && autoAdvance && this.video.paused) {
+        this.video.play().catch(() => {});
+        this.syncPlayLabel(false);
       }
-    } else if (actNum === 3) {
+    } else if (actNum === 2) {
+      this.stopVideo();
+      if (this.tlFillEl) this.tlFillEl.style.width = '100%';
+      this.tlSteps.forEach(step => {
+        step.classList.add('is-past');
+        step.classList.remove('is-now');
+      });
+      if (this.lockupAct) {
+        this.lockupAct.classList.remove('is-visible');
+        void this.lockupAct.offsetWidth;
+        this.lockupAct.classList.add('is-visible');
+      }
+      this.triggerFlare();
       this.spawnShockwave('rgba(244, 196, 78, 0.88)', 0.56);
       this.spawnShockwave('rgba(227, 44, 34, 0.52)', 0.36);
       this.playTone('reveal');
@@ -7704,58 +8347,59 @@ class PCIntroDirector {
     }
   }
 
-  runYearOdometer(autoAdvance) {
-    if (!this.yearEl) return;
-    this.yearEl.classList.remove('is-locked');
-    const startYear = 1954;
-    const endYear = 1975;
-    const duration = 2150;
-    const t0 = performance.now();
-    let lastMilestoneIdx = -1;
+  startFallbackReel() {
+    this.fbElapsed = 0;
+    this.fbPaused = false;
+    let lastIdx = -1;
+    let lastTs = performance.now();
 
-    const applyMilestone = yr => {
-      let mIdx = 0;
-      for (let i = this.milestones.length - 1; i >= 0; i--) {
-        if (yr >= this.milestones[i].year) {
-          mIdx = i;
-          break;
-        }
+    const applySlide = idx => {
+      const item = this.fbReelData[idx];
+      if (!item) return;
+      const p = ARCHIVE_PHOTOS[item.photo] || ARCHIVE_PHOTOS.palaceHero;
+      if (this.fbImg) {
+        this.fbImg.classList.remove('is-zooming');
+        this.fbImg.src = p.url;
+        void this.fbImg.offsetWidth;
+        this.fbImg.classList.add('is-zooming');
       }
-      if (mIdx !== lastMilestoneIdx) {
-        lastMilestoneIdx = mIdx;
-        const m = this.milestones[mIdx];
-        if (this.dateEl) this.dateEl.textContent = m.date;
-        if (this.labelEl) this.labelEl.textContent = m.label;
-      }
+      if (this.fbYear) this.fbYear.textContent = item.year;
+      if (this.fbDate) this.fbDate.textContent = item.date;
+      if (this.fbText) this.fbText.textContent = item.text;
+      this.playTone(idx === this.fbReelData.length - 1 ? 'reveal' : 'drum');
     };
-
-    applyMilestone(1954);
 
     const tick = now => {
-      if (!this.active || this.currentAct !== 1) return;
-      const p = Math.min(1, (now - t0) / duration);
-      // Smooth easeInOutCubic for weighty historical momentum
-      const eased = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-      const val = Math.round(startYear + (endYear - startYear) * eased);
-      this.yearEl.textContent = String(val);
-      applyMilestone(val);
+      if (!this.active || this.currentAct !== 1 || !this.useFallback) return;
+      const dt = Math.min(64, now - lastTs);
+      lastTs = now;
+      if (!this.fbPaused) this.fbElapsed += dt;
+      const ratio = Math.min(1, this.fbElapsed / this.fbDuration);
+      if (this.tlFillEl) this.tlFillEl.style.width = `${(ratio * 100).toFixed(1)}%`;
+      if (this.timecodeEl) {
+        this.timecodeEl.textContent = `${this.fmtTime(ratio * 62)} / 01:02`;
+      }
 
-      if (p < 1) {
-        this.yearRaf = requestAnimationFrame(tick);
+      let curIdx = 0;
+      for (let i = this.fbReelData.length - 1; i >= 0; i--) {
+        if (ratio >= this.fbReelData[i].at) { curIdx = i; break; }
+      }
+      if (curIdx !== lastIdx) {
+        lastIdx = curIdx;
+        applySlide(curIdx);
+      }
+      this.tlSteps.forEach((step, idx) => {
+        step.classList.toggle('is-past', idx < curIdx);
+        step.classList.toggle('is-now', idx === curIdx);
+      });
+
+      if (ratio >= 1) {
+        this.enterAct(2, true);
       } else {
-        this.yearEl.textContent = '1975';
-        applyMilestone(1975);
-        this.yearEl.classList.add('is-locked');
-        this.spawnShockwave('rgba(255, 224, 130, 0.92)', 0.52);
-        this.spawnShockwave('rgba(227, 44, 34, 0.62)', 0.34);
-        this.triggerFlare();
-        this.playTone('drum');
-        if (autoAdvance) {
-          this.schedule(() => this.enterAct(2, true), 920);
-        }
+        this.fbRaf = requestAnimationFrame(tick);
       }
     };
-    this.yearRaf = requestAnimationFrame(tick);
+    this.fbRaf = requestAnimationFrame(tick);
   }
 
   startAutoEnterCountdown() {
@@ -7764,7 +8408,7 @@ class PCIntroDirector {
     if (this.autoBarEl) this.autoBarEl.style.width = '0%';
 
     const step = now => {
-      if (!this.active || this.leaving || this.currentAct !== 3) return;
+      if (!this.active || this.leaving || this.currentAct !== 2) return;
       const dt = Math.min(64, now - this.autoLastTs);
       this.autoLastTs = now;
       if (!this.autoPaused) {
@@ -7790,23 +8434,27 @@ class PCIntroDirector {
     this.flareEl.classList.add('pulse');
   }
 
-  dismiss(instantSkip = false) {
+  dismiss(instantSkip = false, targetSlideIdx = null) {
     if (!this.active || this.leaving) return;
     this.leaving = true;
     this.clearTimers();
+    this.stopVideo();
     this.playTone('reveal');
+
+    if (typeof targetSlideIdx === 'number') {
+      this.engine.goTo(targetSlideIdx, true);
+    }
 
     this.root.classList.add('is-leaving');
 
-    // Unveil Slide 1 (Nhóm 7) fresh right as the curtains begin splitting open
     const unveilDelay = instantSkip ? 140 : 210;
     setTimeout(() => {
       document.body.classList.remove('intro-active');
-      const slide0 = this.engine.slideEls?.[0];
-      if (slide0 && this.engine.cur === 0) {
-        slide0.classList.remove('on');
-        void slide0.offsetWidth;
-        slide0.classList.add('on');
+      const curEl = this.engine.slideEls?.[this.engine.cur];
+      if (curEl) {
+        curEl.classList.remove('on');
+        void curEl.offsetWidth;
+        curEl.classList.add('on');
       }
       this.engine.spawnStarBurst(0.5, 0.46, 44);
       setTimeout(() => this.engine.spawnStarBurst(0.28, 0.36, 22), 160);
@@ -7816,17 +8464,18 @@ class PCIntroDirector {
     setTimeout(() => {
       this.active = false;
       this.leaving = false;
-      this.root.classList.remove('is-active', 'is-leaving');
+      this.root.classList.remove('is-active', 'is-leaving', 'dock-idle');
       this.stopRenderLoop();
     }, 1140);
   }
 
   forceHideImmediate() {
     this.clearTimers();
+    this.stopVideo();
     this.active = false;
     this.leaving = false;
     document.body.classList.remove('intro-active');
-    this.root.classList.remove('is-active', 'is-leaving');
+    this.root.classList.remove('is-active', 'is-leaving', 'dock-idle');
     this.stopRenderLoop();
   }
 
@@ -7888,32 +8537,31 @@ class PCIntroDirector {
 
     ctx.clearRect(0, 0, w, h);
 
-    // Smooth pointer parallax for god-rays & embers
     this.lerpNx = (this.lerpNx || 0) + (this.mouseNx - (this.lerpNx || 0)) * 0.08;
     this.lerpNy = (this.lerpNy || 0) + (this.mouseNy - (this.lerpNy || 0)) * 0.08;
 
-    // Subtle volumetric golden god-rays rotating slowly from center
-    ctx.save();
-    ctx.translate(w * 0.5 + this.lerpNx * -28, h * 0.5 + this.lerpNy * -18);
-    ctx.rotate(now * 0.000055);
-    const rayCount = 12;
-    const rayLen = Math.max(w, h) * 0.72;
-    for (let i = 0; i < rayCount; i++) {
-      const a = (Math.PI * 2 * i) / rayCount;
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.arc(0, 0, rayLen, a, a + 0.14);
-      ctx.closePath();
-      const grad = ctx.createRadialGradient(0, 0, 12, 0, 0, rayLen);
-      grad.addColorStop(0, 'rgba(244, 196, 78, 0.085)');
-      grad.addColorStop(0.55, 'rgba(184, 29, 29, 0.028)');
-      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      ctx.fillStyle = grad;
-      ctx.fill();
+    if (this.currentAct !== 1) {
+      ctx.save();
+      ctx.translate(w * 0.5 + this.lerpNx * -28, h * 0.5 + this.lerpNy * -18);
+      ctx.rotate(now * 0.000055);
+      const rayCount = 12;
+      const rayLen = Math.max(w, h) * 0.72;
+      for (let i = 0; i < rayCount; i++) {
+        const a = (Math.PI * 2 * i) / rayCount;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, rayLen, a, a + 0.14);
+        ctx.closePath();
+        const grad = ctx.createRadialGradient(0, 0, 12, 0, 0, rayLen);
+        grad.addColorStop(0, 'rgba(244, 196, 78, 0.085)');
+        grad.addColorStop(0.55, 'rgba(184, 29, 29, 0.028)');
+        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = grad;
+        ctx.fill();
+      }
+      ctx.restore();
     }
-    ctx.restore();
 
-    // Rising embers & historical sparks
     for (const e of this.embers) {
       e.x += e.vx + Math.sin(now * 0.001 + e.phase) * 0.00018;
       e.y += e.vy;
@@ -7932,7 +8580,6 @@ class PCIntroDirector {
       ctx.fill();
     }
 
-    // Expanding golden/crimson shockwaves
     const cx = w * 0.5;
     const cy = h * 0.5;
     const baseR = Math.min(w, h);

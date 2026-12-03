@@ -23,7 +23,7 @@ Quét mã QR để mở bài thuyết trình trên điện thoại:
 
 ## Nội dung — 18 trang trình chiếu
 
-Trên máy tính, bài mở đầu bằng intro điện ảnh (nhấn vào ngôi sao để khai màn, hoặc bấm **Bỏ qua**/**Esc**); trên điện thoại vào thẳng trang 1.
+Trên máy tính, bài mở đầu bằng **phim tư liệu ảnh thật kết hợp thước phim lịch sử (`intro.mp4`, 1080p, 62 giây)** có nhạc nền trống trận – giao hưởng hào hùng (nhấn vào ngôi sao vàng để khai màn, tua nhanh theo từng mốc lịch sử `1954 → 1975`, hoặc bấm **Vào bài**/`Esc`); trên điện thoại vào thẳng trang 1 và có nút **Xem phim Intro mở màn** ngay trên màn hình chính. Trên máy tính, intro tự mở ở mọi kích thước cửa sổ trình duyệt (kể cả khi thu nhỏ cửa sổ); điện thoại không tự mở intro để vào bài nhanh.
 
 1. **Giới thiệu Nhóm 7** — thành viên thực hiện
 2. **Khởi động: Câu 01** — nhận diện sự kiện 30/4/1975
@@ -62,8 +62,9 @@ Mở link ở trên bằng trình duyệt, bấm **F** để toàn màn hình r�
 | `T` | Đổi hiệu ứng chuyển trang |
 | `N` / `H` | Bật/tắt hiệu ứng sao lấp lánh / pháo hoa |
 | `S` | Chế độ biên tập: sửa nội dung, thay ảnh ngay trên trang rồi bấm "Lưu file HTML" |
-| `I` | Phát lại intro mở màn (chỉ trên máy tính) |
-| `Esc` | Đóng hộp thoại / thoát chế độ trình chiếu |
+| `I` | Phát lại phim intro mở màn |
+| `M` / `K` | Trong lúc xem intro: bật/tắt âm thanh / tạm dừng–phát tiếp phim |
+| `Esc` | Thoát intro / đóng hộp thoại / thoát chế độ trình chiếu |
 
 Bấm vào ảnh để phóng to xem tư liệu; trang 13 phát video tư liệu 30/4/1975 ngay trong bài.
 
@@ -71,16 +72,18 @@ Trên điện thoại, giao diện tự chuyển sang dạng dọc dễ đọc: 
 
 ## Chạy trên máy (không cần GitHub)
 
-Tải cả thư mục về, giữ `index.html` và `video.mp4` **cùng một thư mục**, rồi mở `index.html` bằng trình duyệt. Cần có mạng để tải phông chữ Google Fonts và ảnh tư liệu Wikimedia Commons; video phát từ file `video.mp4` đi kèm.
+Tải cả thư mục về, giữ nguyên cấu trúc (`index.html`, `intro.mp4`, `video.mp4` và thư mục `assets/`) rồi mở `index.html` bằng trình duyệt. Ảnh tư liệu và hai video đều nằm trong thư mục nên bài chạy được cả khi mạng yếu; chỉ phông chữ Google Fonts cần mạng (không có mạng, trình duyệt tự dùng phông dự phòng). Mở nhanh một trang cụ thể bằng cách thêm `?slide=13` vào cuối địa chỉ (số trang 1–18), hoặc thêm `?nointro` để bỏ qua intro.
 
 ## Cấu trúc
 
 ```text
-index.html    Toàn bộ bài trình chiếu (HTML/CSS/JavaScript thuần, 1 file)
+index.html    Toàn bộ bài trình chiếu 18 trang + đạo diễn mở màn (HTML/CSS/JS thuần)
+intro.mp4     Phim tư liệu ảnh thật mở màn (1 phút 02 giây, 1080p, âm thanh stereo)
 video.mp4     Video tư liệu lịch sử phát ở trang 13 (1 phút 33 giây, 1080p)
-preview.jpg   Ảnh xem trước của video tư liệu
+assets/img/   23 file ảnh tư liệu lịch sử lưu cục bộ (19 ảnh khai báo trong bài, chạy mượt cả khi mất mạng)
+preview.jpg   Áp phích xem trước của bài thuyết trình & video tư liệu
 qr.png        Mã QR mở trang web (quét bằng điện thoại)
-README.md     File này
+README.md     File hướng dẫn này
 ```
 
 ## Nguồn ảnh tư liệu
@@ -102,6 +105,10 @@ README.md     File này
 - [Public_Building_with_Flags_and_Ho_Chi_Minh_Portrait_-_Dien_Bien_Phu_-_Vietnam_(48159136271).jpg](https://commons.wikimedia.org/wiki/File:Public_Building_with_Flags_and_Ho_Chi_Minh_Portrait_-_Dien_Bien_Phu_-_Vietnam_(48159136271).jpg) — Cờ Tổ quốc
 - [Ho_Chi_Minh_Trail_network_map.jpg](https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_Trail_network_map.jpg) — Sơ đồ tuyến đường Trường Sơn
 - [Boston_1970_protest_against_the_Vietnam_War.jpg](https://commons.wikimedia.org/wiki/File:Boston_1970_protest_against_the_Vietnam_War.jpg) — Biểu tình phản chiến tại Boston (1970)
+- [1954_Geneva_Conference.jpg](https://commons.wikimedia.org/wiki/File:1954_Geneva_Conference.jpg) — Hội nghị Giơ-ne-vơ (1954)
+- [СВС у обломков сбитого Б-52 в окрестностях Ханоя 23.12.1972 (1).jpg](https://commons.wikimedia.org/wiki/File:%D0%A1%D0%92%D0%A1_%D1%83_%D0%BE%D0%B1%D0%BB%D0%BE%D0%BC%D0%BA%D0%BE%D0%B2_%D1%81%D0%B1%D0%B8%D1%82%D0%BE%D0%B3%D0%BE_%D0%91-52_%D0%B2_%D0%BE%D0%BA%D1%80%D0%B5%D1%81%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8F%D1%85_%D0%A5%D0%B0%D0%BD%D0%BE%D1%8F_23.12.1972_(1).jpg) — Xác B-52 bị bắn rơi tại Hà Nội (12/1972)
+- [US_Embassy,_Saigon,_January_1968.jpg](https://commons.wikimedia.org/wiki/File:US_Embassy,_Saigon,_January_1968.jpg) — Đại sứ quán Mỹ tại Sài Gòn trong Tết Mậu Thân 1968
+- [Contemporary_Photo_of_Vietnminh_Storming_across_Muong_Thanh_Bridge_(1954)_-_Dien_Bien_Phu_Victory_Museum_-_Dien_Bien_Phu_-_Vietnam_(48159225792).jpg](https://commons.wikimedia.org/wiki/File:Contemporary_Photo_of_Vietnminh_Storming_across_Muong_Thanh_Bridge_(1954)_-_Dien_Bien_Phu_Victory_Museum_-_Dien_Bien_Phu_-_Vietnam_(48159225792).jpg) — Bộ đội tiến công qua cầu Mường Thanh, Điện Biên Phủ (1954)
 
 Phông chữ: Be Vietnam Pro, Playfair Display, Oswald, Lora (Google Fonts).
 
