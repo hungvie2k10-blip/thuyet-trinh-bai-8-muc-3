@@ -23,7 +23,14 @@ Quét mã QR để mở bài thuyết trình trên điện thoại:
 
 ## Nội dung — 18 trang trình chiếu
 
-Trên máy tính, bài mở đầu bằng **phim tư liệu ảnh thật kết hợp thước phim lịch sử (`intro.mp4`, 1080p, 62 giây)** có nhạc nền trống trận – giao hưởng hào hùng (nhấn vào ngôi sao vàng để khai màn, tua nhanh theo từng mốc lịch sử `1954 → 1975`, hoặc bấm **Vào bài**/`Esc`); trên điện thoại vào thẳng trang 1 và có nút **Xem phim Intro mở màn** ngay trên màn hình chính. Trên máy tính, intro tự mở ở mọi kích thước cửa sổ trình duyệt (kể cả khi thu nhỏ cửa sổ); điện thoại không tự mở intro để vào bài nhanh.
+Trên máy tính, bài mở đầu bằng **phim tư liệu ảnh thật & thanh âm thời chiến nguyên bản 100% (`intro.mp4`, 1080p, 1 phút 49 giây — không dùng giọng đọc AI)** gồm:
+- Giọng thuyết minh phim tài liệu kinh điển của **Điện ảnh Quân đội nhân dân** & **Phim tư liệu lịch sử 1975** dẫn dắt từ Điện Biên Phủ (`1954`), Hiệp định Giơ-ne-vơ, Đường Trường Sơn đến Hiệp định Paris (`1973`) và đại quân áp sát Sài Gòn (`4/1975`);
+- **Giọng nói thật của Chủ tịch Hồ Chí Minh** trong *Lời kêu gọi chống Mỹ, cứu nước* ngày `17/7/1966`: *“Chiến tranh có thể kéo dài 5 năm, 10 năm, 20 năm hoặc lâu hơn nữa... Song nhân dân Việt Nam quyết không sợ! Không có gì quý hơn độc lập, tự do!”*;
+- **Âm thanh loa truyền thanh & còi báo động phòng không Hà Nội tháng 12/1972**: *“Đồng bào chú ý! Máy bay địch cách Hà Nội 50 km!”*;
+- Lời xướng mở sóng Đài Tiếng nói Việt Nam của **NSND Tuyết Mai** và **Bản tin Chiến thắng trưa 30/4/1975** — bản tin do **NSƯT Phan Thị Kim Cúc** cùng đồng nghiệp **Kim Túy** đọc trực tiếp trong ca trực trưa lịch sử hôm đó (bản phát trực tiếp trưa 30/4 không lưu băng; bản thu còn lưu là bản đọc lại trên sóng VOV);
+- Phân cảnh **Thành kính tri ân & tưởng niệm NSƯT Phan Thị Kim Cúc** (`1944 – 22h25 ngày 24/11/2026 tại Hà Nội, hưởng thọ 83 tuổi`) lồng **chính giọng tâm sự xúc động lúc sinh thời của bà**: *“Tất cả những kỷ niệm của những ngày ấy... không... không bao giờ quên.”*
+
+Nhấn vào ngôi sao vàng để khai màn, tua nhanh theo từng mốc (`1954 · Điện Biên` → `1966 · Giọng Bác Hồ` → `1972 – 1973 · Hà Nội & Paris` → `Bản tin VOV 30/4` → `Tri ân NSƯT Kim Cúc`), hoặc bấm **Vào bài**/`Esc`; trên điện thoại vào thẳng trang 1 và có nút **Xem phim Intro mở màn** ngay trên màn hình chính. Trên máy tính, intro tự mở ở mọi kích thước cửa sổ trình duyệt (kể cả khi thu nhỏ cửa sổ); điện thoại không tự mở intro để vào bài nhanh.
 
 1. **Giới thiệu Nhóm 7** — thành viên thực hiện
 2. **Khởi động: Câu 01** — nhận diện sự kiện 30/4/1975
@@ -37,7 +44,7 @@ Trên máy tính, bài mở đầu bằng **phim tư liệu ảnh thật kết h
 10. **So sánh Chủ quan & Khách quan** — kết hợp sức mạnh dân tộc với sức mạnh thời đại
 11. **Dẫn nhập Phần II** — Ý nghĩa lịch sử
 12. **Khép lại 30 năm & 117 năm** — dòng thời gian
-13. **Tư liệu Đại thắng 30/4** — video Chiến dịch Hồ Chí Minh
+13. **Tư liệu Đại thắng 30/4 & Bản tin Chiến thắng VOV** — video Chiến dịch Hồ Chí Minh + trình phát âm thanh gốc Bản tin Chiến thắng 30/4/1975 & tri ân NSƯT Phan Thị Kim Cúc (1944 – 24/11/2026)
 14. **Ba bước ngoặt của dân tộc** — kỷ nguyên độc lập, thống nhất
 15. **Ý nghĩa quốc tế to lớn** — tác động tới phong trào cách mạng thế giới
 16. **Đánh giá của Đảng ta** — Đại hội IV (1976)
@@ -77,13 +84,14 @@ Tải cả thư mục về, giữ nguyên cấu trúc (`index.html`, `intro.mp4`
 ## Cấu trúc
 
 ```text
-index.html    Toàn bộ bài trình chiếu 18 trang + đạo diễn mở màn (HTML/CSS/JS thuần)
-intro.mp4     Phim tư liệu ảnh thật mở màn (1 phút 02 giây, 1080p, âm thanh stereo)
-video.mp4     Video tư liệu lịch sử phát ở trang 13 (1 phút 33 giây, 1080p)
-assets/img/   23 file ảnh tư liệu lịch sử lưu cục bộ (19 ảnh khai báo trong bài, chạy mượt cả khi mất mạng)
-preview.jpg   Áp phích xem trước của bài thuyết trình & video tư liệu
-qr.png        Mã QR mở trang web (quét bằng điện thoại)
-README.md     File hướng dẫn này
+index.html                          Toàn bộ bài trình chiếu 18 trang + đạo diễn mở màn (HTML/CSS/JS thuần)
+intro.mp4                           Phim tư liệu mở màn 100% giọng đọc thời chiến & tư liệu thật (1 phút 49 giây, 1080p)
+video.mp4                           Video tư liệu lịch sử phát ở trang 13 (1 phút 33 giây, 1080p)
+assets/audio/bantin_304_kimcuc.mp3  Bản thu thanh nhạc hiệu VOV & Bản tin Chiến thắng 30/4/1975 trên sóng Đài Tiếng nói Việt Nam
+assets/img/                         23 file ảnh tư liệu lịch sử lưu cục bộ (22 ảnh khai báo trong bài, chạy mượt cả khi mất mạng)
+preview.jpg                         Áp phích xem trước của bài thuyết trình & video tư liệu
+qr.png                              Mã QR mở trang web (quét bằng điện thoại)
+README.md                           File hướng dẫn này
 ```
 
 ## Nguồn ảnh tư liệu

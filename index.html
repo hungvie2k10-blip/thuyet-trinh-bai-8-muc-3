@@ -2426,20 +2426,21 @@ body.presenting .cover-foot { bottom: calc(var(--u) * 4.2); }
 .cinema-copy {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--u) * 1);
+  gap: calc(var(--u) * 0.72);
+  min-height: 0;
 }
 .cinema-kicker {
   font-family: var(--f-script);
   font-style: italic;
   font-weight: 600;
-  font-size: calc(var(--u) * 1.55);
+  font-size: calc(var(--u) * 1.38);
   color: var(--gold);
 }
 .cinema-title {
   font-family: var(--f-head);
-  font-size: calc(var(--u) * 2.8);
+  font-size: calc(var(--u) * 2.42);
   font-weight: 800;
-  line-height: 1.22;
+  line-height: 1.18;
   color: #fff8eb;
   text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
 }
@@ -2474,14 +2475,142 @@ body.presenting .cover-foot { bottom: calc(var(--u) * 4.2); }
   transform: translate3d(0, -1px, 0);
 }
 .cinema-copy > p {
-  font-size: calc(var(--u) * 1.2);
-  line-height: 1.58;
+  font-size: calc(var(--u) * 1.08);
+  line-height: 1.48;
   color: var(--fg-dim);
 }
+.vov-tribute-card {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 0.62);
+  padding: calc(var(--u) * 0.92) calc(var(--u) * 1.12);
+  border-radius: calc(var(--u) * 0.92);
+  background: linear-gradient(155deg, rgba(44, 17, 12, 0.92) 0%, rgba(20, 8, 6, 0.96) 100%);
+  border: 1px solid rgba(244, 196, 78, 0.48);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 240, 196, 0.14);
+}
+.vov-tribute-head {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.82);
+}
+.vov-portrait-btn {
+  position: relative;
+  flex: none;
+  width: calc(var(--u) * 4.5);
+  height: calc(var(--u) * 4.5);
+  padding: 0;
+  border-radius: calc(var(--u) * 0.65);
+  overflow: hidden;
+  border: 1.5px solid var(--gold);
+  background: #140806;
+  cursor: zoom-in;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+.vov-portrait-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s var(--e);
+}
+.vov-portrait-btn:hover img {
+  transform: scale3d(1.08, 1.08, 1);
+}
+.vov-tribute-info {
+  flex: 1;
+  min-width: 0;
+}
+.vov-tribute-kicker {
+  display: block;
+  font-family: var(--f-disp);
+  font-size: calc(var(--u) * 0.78);
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.vov-tribute-name {
+  font-family: var(--f-head);
+  font-size: calc(var(--u) * 1.24);
+  font-weight: 800;
+  line-height: 1.22;
+  color: #fff8eb;
+  margin-top: 1px;
+}
+.vov-tribute-meta {
+  font-size: calc(var(--u) * 0.86);
+  line-height: 1.35;
+  color: rgba(255, 236, 196, 0.82);
+  margin-top: 2px;
+}
+.vov-audio-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.45);
+  padding: calc(var(--u) * 0.48) calc(var(--u) * 0.92);
+  border-radius: 999px;
+  border: 1.5px solid var(--gold);
+  background: linear-gradient(135deg, #cf2420 0%, #8f1111 100%);
+  color: #fff8eb;
+  font-family: var(--f-disp);
+  font-size: calc(var(--u) * 0.88);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  transition: transform 0.24s var(--e), background 0.22s ease, box-shadow 0.24s var(--e);
+}
+.vov-audio-btn:hover {
+  transform: translate3d(0, -1px, 0);
+  box-shadow: 0 6px 18px rgba(244, 196, 78, 0.3);
+}
+.vov-audio-btn.is-playing {
+  background: linear-gradient(135deg, #ffe79e 0%, #df9f22 100%);
+  color: #2b0a07;
+}
+.vov-eq {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 12px;
+}
+.vov-eq i {
+  display: block;
+  width: 2.5px;
+  height: 4px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: height 0.18s ease;
+}
+.vov-audio-btn.is-playing .vov-eq i {
+  animation: vovEqBounce 0.68s ease-in-out infinite alternate;
+}
+.vov-audio-btn.is-playing .vov-eq i:nth-child(2) { animation-delay: 0.14s; }
+.vov-audio-btn.is-playing .vov-eq i:nth-child(3) { animation-delay: 0.28s; }
+.vov-audio-btn.is-playing .vov-eq i:nth-child(4) { animation-delay: 0.09s; }
+@keyframes vovEqBounce {
+  0% { height: 3px; }
+  100% { height: 12px; }
+}
+.vov-tribute-quote {
+  margin: 0;
+  padding: calc(var(--u) * 0.52) calc(var(--u) * 0.78);
+  border-radius: calc(var(--u) * 0.58);
+  background: rgba(244, 196, 78, 0.08);
+  border-left: 3px solid var(--gold);
+  font-family: var(--f-script);
+  font-style: italic;
+  font-size: calc(var(--u) * 0.96);
+  line-height: 1.44;
+  color: #fff3d6;
+}
 .cinema-question {
-  margin-top: calc(var(--u) * 0.5);
-  padding: calc(var(--u) * 1.15) calc(var(--u) * 1.4);
-  border-radius: calc(var(--u) * 0.95);
+  margin-top: calc(var(--u) * 0.15);
+  padding: calc(var(--u) * 0.82) calc(var(--u) * 1.15);
+  border-radius: calc(var(--u) * 0.85);
   background: rgba(244, 196, 78, 0.1);
   border: 1px solid rgba(244, 196, 78, 0.42);
   border-left: 4px solid var(--gold);
@@ -2489,15 +2618,15 @@ body.presenting .cover-foot { bottom: calc(var(--u) * 4.2); }
 .cinema-question b {
   display: block;
   font-family: var(--f-disp);
-  font-size: calc(var(--u) * 1.04);
+  font-size: calc(var(--u) * 0.95);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--gold);
-  margin-bottom: calc(var(--u) * 0.35);
+  margin-bottom: calc(var(--u) * 0.22);
 }
 .cinema-question p {
-  font-size: calc(var(--u) * 1.12);
-  line-height: 1.5;
+  font-size: calc(var(--u) * 1.02);
+  line-height: 1.44;
   color: #fff8eb;
 }
 
@@ -5115,7 +5244,7 @@ body.intro-active .sc.on .group-actions {
         </button>
         <div class="gate-prompt" aria-hidden="true">
           <div class="gate-prompt-main">Nhấn vào ngôi sao vàng</div>
-          <div class="gate-prompt-sub">thưởng thức phim tư liệu ảnh thật (1954 – 1975) &amp; khai màn bài thuyết trình Nhóm 7</div>
+          <div class="gate-prompt-sub">thưởng thức phim tư liệu thanh âm thời chiến gốc (Giọng Bác Hồ 1966 · Còi báo động 1972 · Bản tin VOV 30/4/1975)</div>
         </div>
         <button type="button" class="intro-ctrl-btn gate-skip-btn" id="intro-gate-skip" title="Vào thẳng bài thuyết trình">
           <span>Vào bài ngay</span>
@@ -5228,23 +5357,23 @@ body.intro-active .sc.on .group-actions {
           <button type="button" class="intro-ctrl-btn" id="intro-play-btn" title="Tạm dừng / Phát tiếp (Phím K)">
             <span id="intro-play-label">⏸ Đang phát</span>
           </button>
-          <span class="intro-timecode" id="intro-timecode">00:00 / 01:02</span>
+          <span class="intro-timecode" id="intro-timecode">00:00 / 01:49</span>
         </div>
         <div class="intro-timeline" role="tablist" aria-label="Các dấu mốc trong phim tư liệu mở màn">
           <button type="button" class="intro-tl-step is-now" data-seek="0">
             <span class="tl-dot"></span><span>1954 · Điện Biên</span>
           </button>
-          <button type="button" class="intro-tl-step" data-seek="16.4">
-            <span class="tl-dot"></span><span>Chân lý Bác Hồ</span>
-          </button>
-          <button type="button" class="intro-tl-step" data-seek="21.0">
-            <span class="tl-dot"></span><span>Trường Sơn &amp; 1968</span>
+          <button type="button" class="intro-tl-step" data-seek="18.5">
+            <span class="tl-dot"></span><span>1966 · Bác Hồ</span>
           </button>
           <button type="button" class="intro-tl-step" data-seek="32.6">
             <span class="tl-dot"></span><span>1972 – 1973 · Paris</span>
           </button>
-          <button type="button" class="intro-tl-step" data-seek="39.4">
-            <span class="tl-dot"></span><span>30/4/1975 · Toàn thắng</span>
+          <button type="button" class="intro-tl-step" data-seek="59.3">
+            <span class="tl-dot"></span><span>Bản tin VOV 30/4</span>
+          </button>
+          <button type="button" class="intro-tl-step" data-seek="95.0">
+            <span class="tl-dot"></span><span>Tri ân NSƯT Kim Cúc</span>
           </button>
         </div>
         <div class="intro-bar-actions">
@@ -5415,6 +5544,24 @@ const ARCHIVE_PHOTOS = {
     remoteUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Contemporary_Photo_of_Vietnminh_Storming_across_Muong_Thanh_Bridge_(1954)_-_Dien_Bien_Phu_Victory_Museum_-_Dien_Bien_Phu_-_Vietnam_(48159225792).jpg?width=960',
     pos: 'center 46%',
     caption: 'Bộ đội Việt Nam tiến công dũng mãnh qua cầu Mường Thanh tại Điện Biên Phủ (5/1954).',
+    fallback: 'overviewBanner'
+  },
+  kimCucVov: {
+    url: 'assets/img/kimCucVov.jpg',
+    pos: 'center 22%',
+    caption: 'NSƯT Phan Thị Kim Cúc (1944 – qua đời hồi 22h25 ngày 24/11/2026 tại Hà Nội, hưởng thọ 83 tuổi) — giọng đọc huyền thoại gắn liền với Bản tin Chiến thắng trưa 30/4/1975 trên sóng Đài Tiếng nói Việt Nam (cùng đồng nghiệp Kim Túy trong ca trực trưa hôm đó và NSND Tuyết Mai).',
+    fallback: 'overviewBanner'
+  },
+  tuyetMaiVov: {
+    url: 'assets/img/tuyetMaiVov.jpg',
+    pos: 'center 30%',
+    caption: 'NSND Tuyết Mai — giọng đọc nhạc hiệu “Đây là Tiếng nói Việt Nam...” và các bản tin chiến thắng lịch sử ngày 30/4/1975 trên sóng Đài Tiếng nói Việt Nam.',
+    fallback: 'overviewBanner'
+  },
+  tank390Gate: {
+    url: 'assets/img/tank390Gate.jpg',
+    pos: 'center 48%',
+    caption: 'Xe tăng Quân giải phóng tiến qua cổng Dinh Độc Lập trưa ngày 30/4/1975 — khoảnh khắc Chiến dịch Hồ Chí Minh toàn thắng.',
     fallback: 'overviewBanner'
   }
 };
@@ -5876,11 +6023,19 @@ const SLIDES_DATA = [
       { time: 83, code: '1:23', label: 'Vào Dinh Độc Lập' }
     ],
     caption: 'Những thước phim tư liệu lịch sử về Chiến dịch Hồ Chí Minh và thời khắc non sông thống nhất ngày 30/4/1975.',
-    kicker: 'Tư liệu lịch sử trực quan',
+    kicker: 'Tư liệu lịch sử trực quan & Thanh âm ngày toàn thắng',
     headline: ['Khoảnh khắc lịch sử', 'trưa ngày 30/4/1975'],
-    body: 'Chiến thắng vĩ đại của dân tộc Việt Nam đã làm nức lòng nhân dân cả nước và bạn bè yêu chuộng hòa bình trên toàn thế giới.',
+    body: 'Từ Dinh Độc Lập đến làn sóng Đài Tiếng nói Việt Nam trưa 30/4/1975, tin thắng trận vang vọng làm nức lòng đồng bào cả nước và bạn bè yêu chuộng hòa bình.',
+    vovTribute: {
+      audioSrc: 'assets/audio/bantin_304_kimcuc.mp3',
+      photo: 'kimCucVov',
+      kicker: 'Đài Tiếng nói Việt Nam · Bản tin Chiến thắng 30/4/1975',
+      name: 'Tri ân NSƯT Phan Thị Kim Cúc (1944 – 24/11/2026)',
+      meta: 'Qua đời 22h25 ngày 24/11/2026 tại Hà Nội, hưởng thọ 83 tuổi · Cùng PTV Kim Túy (ca trực trưa 30/4) & NSND Tuyết Mai.',
+      quote: '“Đúng 11 giờ 30 phút, quân ta tiến vào Sài Gòn, đánh chiếm Dinh Độc Lập, Bộ Tổng tham mưu ngụy. Dương Văn Minh đầu hàng vô điều kiện. Cờ đỏ sao vàng phấp phới tung bay trên nóc Dinh Độc Lập. Chiến dịch Hồ Chí Minh toàn thắng!”'
+    },
     questionLabel: 'Câu hỏi thảo luận nhanh:',
-    question: 'Từ những hình ảnh tư liệu trên, em cảm nhận như thế nào về giá trị của hòa bình, độc lập và thống nhất đất nước hôm nay?'
+    question: 'Khi xem thước phim và lắng nghe Bản tin Chiến thắng trưa 30/4/1975, em cảm nhận như thế nào về giá trị của hòa bình, độc lập và thống nhất đất nước hôm nay?'
   },
   {
     id: 'nat-steps',
@@ -6018,7 +6173,7 @@ const SLIDES_DATA = [
       { photo: 'indochinaTrail', label: 'Đoàn kết ba nước Đông Dương' },
       { photo: 'sovietSam2', label: 'Tên lửa SAM-2 viện trợ XHCN' },
       { photo: 'pentagonProtest', label: 'Nhân dân Mỹ phản chiến' },
-      { photo: 'palaceHero', label: 'Hội trường Thống Nhất 30/4' }
+      { photo: 'kimCucVov', label: 'NSƯT Kim Cúc · Bản tin 30/4' }
     ]
   }
 ];
@@ -6707,6 +6862,25 @@ function renderSlide(s, i) {
                 ${lines.map((ln, li) => `<span class="hl-line" style="--li:${li}">${esc(ln)}</span>`).join('')}
               </h2>
               <p data-ed="body">${esc(s.body)}</p>
+              ${s.vovTribute ? `
+                <div class="vov-tribute-card">
+                  <div class="vov-tribute-head">
+                    <button type="button" class="vov-portrait-btn" data-photo-key="${esc(s.vovTribute.photo)}" title="Nhấn để phóng to chân dung NSƯT Phan Thị Kim Cúc">
+                      ${imgTag(s.vovTribute.photo, s.vovTribute.name)}
+                    </button>
+                    <div class="vov-tribute-info">
+                      <span class="vov-tribute-kicker">${esc(s.vovTribute.kicker)}</span>
+                      <div class="vov-tribute-name">${esc(s.vovTribute.name)}</div>
+                      <div class="vov-tribute-meta">${esc(s.vovTribute.meta)}</div>
+                    </div>
+                    <button type="button" class="vov-audio-btn" data-vov-toggle="1" title="Nghe lại Bản tin Chiến thắng trưa 30/4/1975 trên sóng VOV">
+                      <span class="vov-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                      <span class="vov-btn-label">Nghe Bản tin 30/4</span>
+                    </button>
+                    <audio class="vov-bulletin-audio" preload="metadata" src="${esc(s.vovTribute.audioSrc)}"></audio>
+                  </div>
+                  <blockquote class="vov-tribute-quote">${esc(s.vovTribute.quote)}</blockquote>
+                </div>` : ''}
               <div class="cinema-question">
                 <b>${esc(s.questionLabel)}</b>
                 <p data-ed="sub">${esc(s.question)}</p>
@@ -6971,13 +7145,38 @@ class PresentationEngine {
           video.play().catch(() => {});
         });
       }
-      video.addEventListener('play', () => screen.classList.add('is-playing'));
+      video.addEventListener('play', () => {
+        screen.classList.add('is-playing');
+        document.querySelectorAll('.vov-bulletin-audio').forEach(a => {
+          if (!a.paused) a.pause();
+        });
+      });
       video.addEventListener('pause', () => screen.classList.remove('is-playing'));
       video.addEventListener('error', () => screen.classList.add('is-broken'), true);
       const src = video.querySelector('source');
       if (src) {
         src.addEventListener('error', () => screen.classList.add('is-broken'));
       }
+    });
+
+    // Bind VOV archival broadcast audio controls
+    this.mount.querySelectorAll('.vov-tribute-card').forEach(card => {
+      const audio = card.querySelector('.vov-bulletin-audio');
+      const btn = card.querySelector('[data-vov-toggle]');
+      const lbl = card.querySelector('.vov-btn-label');
+      if (!audio || !btn) return;
+      const syncState = playing => {
+        btn.classList.toggle('is-playing', playing);
+        if (lbl) lbl.textContent = playing ? '⏸ Đang phát VOV' : 'Nghe Bản tin 30/4';
+      };
+      audio.addEventListener('play', () => {
+        syncState(true);
+        document.querySelectorAll('.cinema-screen video').forEach(v => {
+          if (!v.paused) v.pause();
+        });
+      });
+      audio.addEventListener('pause', () => syncState(false));
+      audio.addEventListener('ended', () => syncState(false));
     });
   }
 
@@ -7078,6 +7277,9 @@ class PresentationEngine {
     document.body.setAttribute('data-media-slide', isVideoSlide ? 'true' : 'false');
     document.querySelectorAll('.cinema-screen video').forEach(v => {
       if (!v.closest(`#${s.id}`) && !v.paused) v.pause();
+    });
+    document.querySelectorAll('.vov-bulletin-audio').forEach(a => {
+      if (!a.closest(`#${s.id}`) && !a.paused) a.pause();
     });
 
     if (idx === this.slides.length - 1) {
@@ -7452,6 +7654,21 @@ class PresentationEngine {
       if (replayIntroBtn) {
         e.stopPropagation();
         this.intro?.replay(true);
+        return;
+      }
+
+      const vovToggleBtn = e.target.closest('[data-vov-toggle]');
+      if (vovToggleBtn) {
+        e.stopPropagation();
+        const card = vovToggleBtn.closest('.vov-tribute-card');
+        const audio = card?.querySelector('.vov-bulletin-audio');
+        if (audio) {
+          if (audio.paused) {
+            audio.play().catch(() => {});
+          } else {
+            audio.pause();
+          }
+        }
         return;
       }
 
@@ -7892,10 +8109,10 @@ class PCIntroDirector {
 
     this.fbReelData = [
       { at: 0, photo: 'dienBien1954', year: '1954', date: '07 · 05 · 1954 — ĐIỆN BIÊN PHỦ', text: 'Chiến thắng “lừng lẫy năm châu, chấn động địa cầu” — mở đầu chặng đường lịch sử mới.' },
-      { at: 0.18, photo: 'hoChiMinh', year: '1954 – 1965', date: 'CHÂN LÝ THỜI ĐẠI — CHỦ TỊCH HỒ CHÍ MINH', text: '“Không có gì quý hơn độc lập, tự do” — ngọn cờ dẫn dắt toàn dân tộc.' },
-      { at: 0.36, photo: 'truongSonSupply', year: '1965 – 1968', date: 'ĐƯỜNG TRƯỜNG SƠN & XUÂN MẬU THÂN 1968', text: 'Hậu phương lớn miền Bắc dốc sức chi viện cho tiền tuyến lớn miền Nam.' },
-      { at: 0.56, photo: 'hanoiB52', year: '1972 – 1973', date: 'ĐIỆN BIÊN PHỦ TRÊN KHÔNG & HIỆP ĐỊNH PARIS', text: 'Đập tan cuộc tập kích B-52, buộc Mỹ ký Hiệp định Paris và rút quân về nước.' },
-      { at: 0.78, photo: 'tank843', year: '30/4/1975', date: '11 GIỜ 30 PHÚT NGÀY 30 · 04 · 1975', text: 'Xe tăng Quân giải phóng tiến vào Dinh Độc Lập — non sông thu về một mối!' }
+      { at: 0.16, photo: 'hoChiMinh', year: '1954 – 1965', date: 'CHÂN LÝ THỜI ĐẠI — CHỦ TỊCH HỒ CHÍ MINH', text: '“Không có gì quý hơn độc lập, tự do” — ngọn cờ dẫn dắt toàn dân tộc.' },
+      { at: 0.34, photo: 'truongSonSupply', year: '1965 – 1973', date: 'TRƯỜNG SƠN · ĐIỆN BIÊN PHỦ TRÊN KHÔNG · PARIS', text: 'Quân dân hai miền làm nên Mậu Thân 1968, chiến thắng B-52 năm 1972 và Hiệp định Paris 1973.' },
+      { at: 0.54, photo: 'tank843', year: '30/4/1975', date: 'BẢN TIN CHIẾN THẮNG — ĐÀI TIẾNG NÓI VIỆT NAM', text: '“Đúng 11 giờ 30 phút, quân ta tiến vào Sài Gòn, đánh chiếm Dinh Độc Lập... Chiến dịch Hồ Chí Minh toàn thắng!”' },
+      { at: 0.80, photo: 'kimCucVov', year: 'TRI ÂN', date: 'NSƯT PHAN THỊ KIM CÚC (1944 – 24/11/2026)', text: 'Thành kính tưởng niệm giọng đọc huyền thoại Bản tin Chiến thắng 30/4/1975 (cùng PTV Kim Túy & NSND Tuyết Mai).' }
     ];
 
     this.hydrateSvgs();
@@ -8032,7 +8249,7 @@ class PCIntroDirector {
           this.video.play().catch(() => {});
           this.syncPlayLabel(false);
         } else if (this.useFallback) {
-          this.fbElapsed = (seekSec / 62) * this.fbDuration;
+          this.fbElapsed = (seekSec / 109) * this.fbDuration;
         }
         this.bumpDock();
       });
@@ -8111,7 +8328,7 @@ class PCIntroDirector {
   onVideoProgress() {
     if (!this.video || this.currentAct !== 1) return;
     const cur = this.video.currentTime || 0;
-    const dur = this.video.duration || 62;
+    const dur = this.video.duration || 109;
     const pct = Math.min(100, (cur / dur) * 100);
     if (this.tlFillEl) this.tlFillEl.style.width = `${pct.toFixed(1)}%`;
     if (this.timecodeEl) this.timecodeEl.textContent = `${this.fmtTime(cur)} / ${this.fmtTime(dur)}`;
@@ -8377,7 +8594,7 @@ class PCIntroDirector {
       const ratio = Math.min(1, this.fbElapsed / this.fbDuration);
       if (this.tlFillEl) this.tlFillEl.style.width = `${(ratio * 100).toFixed(1)}%`;
       if (this.timecodeEl) {
-        this.timecodeEl.textContent = `${this.fmtTime(ratio * 62)} / 01:02`;
+        this.timecodeEl.textContent = `${this.fmtTime(ratio * 109)} / 01:49`;
       }
 
       let curIdx = 0;
